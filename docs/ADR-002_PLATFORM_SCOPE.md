@@ -35,3 +35,5 @@ The UI can look like one integrated platform to the user while the architecture 
 ## Portfolio action required
 
 Before merging contract compliance or Annual Plan ownership into RailMind, make a separate canonical portfolio decision: Keep, Merge, or Retire the overlapping capability. Until then, RailMind integrates through ports and does not claim ownership.
+
+Follow-up: the portfolio decision is proposed in [ADR-004](./ADR-004_PORTFOLIO_INTEGRATION.md), with the shared integration rules in [Platform Contract v0.2](./contracts/PLATFORM_CONTRACT.md).

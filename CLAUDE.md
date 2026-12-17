@@ -70,7 +70,7 @@ Dockerfile, infra/docker-compose.yml, .env.example, .github/workflows/ci.yml   r
 infra/sql/         schema for RailMind-owned tables (audit rows append-only by trigger)
 tests/             node:test suites (158 tests; the live PostgreSQL test is skipped unless DATABASE_URL is set)
 scripts/           build-web-data.mjs, check-web-data.mjs, check-portfolio.mjs, package-smoke.mjs
-docs/              product authority, architecture, data contract, pilot plan, status, reviews, deployment
+docs/              product authority, architecture, data contract, pilot plan, status, reviews, deployment; ADR-004 portfolio integration; contracts/PLATFORM_CONTRACT.md (cross-domain contract)
 infra/             optional PostgreSQL + pgvector compose file
 ```
 
