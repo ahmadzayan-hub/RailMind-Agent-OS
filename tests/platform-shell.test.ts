@@ -39,8 +39,9 @@ test('every domain node of the demo trace gets a deep link; source records and R
   assert.match(finding?.href ?? '', /^https:\/\/vertex\.example\.test\/submissions\/DEMO-SUBMISSION-2026-08\?rm_entity=fnd_/);
 
   const decision = values.find((l) => l.domain === 'execflow');
-  assert.equal(decision?.precision, 'view');
-  assert.match(decision?.href ?? '', /^http:\/\/localhost:5173\/app\/#\/commitments\?rm_entity=dec_/);
+  assert.equal(decision?.precision, 'entity');
+  assert.match(decision?.href ?? '', /^http:\/\/localhost:5173\/app\/#\/commitments\?focus=c0ffee00-0000-4000-8000-000000000001&rm_entity=dec_/);
+  assert.match(decision?.note ?? '', /browser/);
 
   const evidence = values.find((l) => l.domain === 'mutabasir');
   assert.equal(evidence?.precision, 'view');
@@ -52,6 +53,14 @@ test('without configured bases every link is reported, never invented', async ()
   const links = Object.values(deepLinksForTrace(result.trace.root, {}));
   assert.ok(links.length >= 3);
   assert.ok(links.every((l) => l.status === 'not_configured' && l.href === null));
+});
+
+test('an ExecFlow decision without its record id links to the register, not a record', () => {
+  const ref = { sourceSystem: 'execflow' as const, entityType: 'decision', entityId: 'dec_01', observedAt: '2026-09-01T00:00:00Z' };
+  const link = deepLinkFor(ref, undefined, BASES);
+  assert.equal(link?.precision, 'view');
+  assert.ok(!link?.href?.includes('focus='));
+  assert.equal(deepLinkFor(ref, { entityType: 'commitment', id: 'bad id' }, BASES)?.precision, 'view');
 });
 
 test('unsafe entity ids never become links', () => {

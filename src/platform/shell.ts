@@ -10,7 +10,7 @@ import { refKey } from './contract.ts';
  * Routes below are the routes each repository serves today, read from source:
  * - VERTEX (React Router, BrowserRouter): /dashboard, /submissions/:id, /kpi, /obligations
  * - Mutabasir (Next.js app router): /projects, /projects/[id]
- * - ExecFlow (hash views): #/portfolio, #/brief, #/commitments; no entity route
+ * - ExecFlow (hash views): #/portfolio, #/commitments, and #/commitments?focus=<record id> for one record
  *
  * Every link carries focus parameters (`rm_entity`, `rm_ref`, `rm_lang`) that a
  * domain may adopt to highlight the record. Domains ignore them today.
@@ -85,6 +85,8 @@ export function normaliseBases(raw: Readonly<Partial<Record<ShellDomain, string 
 }
 
 interface Focus {
+  /** The domain's own record id, sent as `focus` (ExecFlow). */
+  record?: string;
   entity?: string;
   ref?: EvidenceRef;
   lang?: 'ar' | 'en';
@@ -92,6 +94,7 @@ interface Focus {
 
 function focusParams(focus: Focus): string {
   const params = new URLSearchParams();
+  if (focus.record) params.set('focus', focus.record);
   if (focus.entity) params.set('rm_entity', focus.entity);
   if (focus.ref) params.set('rm_ref', refKey(focus.ref));
   params.set('rm_lang', focus.lang ?? 'ar');
@@ -137,6 +140,9 @@ export function deepLinkFor(ref: EvidenceRef, native: NativeKey | undefined, bas
       // The evidence object carries the source document id, not the Mutabasir project id.
       return build('mutabasir', bases, '/projects', 'view', focus, 'The evidence object does not carry its Mutabasir project id, so the link opens the project list.');
     case 'execflow':
+      if (ref.entityType === 'decision' && native?.entityType === 'commitment' && SAFE_ID.test(native.id)) {
+        return build('execflow', bases, '/#/commitments', 'entity', { ...focus, record: native.id }, 'Opens the record only on the browser that holds the ExecFlow register.');
+      }
       if (ref.entityType === 'decision') return build('execflow', bases, '/#/commitments', 'view', focus, 'ExecFlow has view routes only; the link opens the commitments register.');
       return build('execflow', bases, '/#/portfolio', 'view', focus, 'ExecFlow has view routes only.');
     default:

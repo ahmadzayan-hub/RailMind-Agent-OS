@@ -136,7 +136,8 @@ export const PLATFORM_PACK = {
         "owner": "demo-contract-owner",
         "dueOn": "2026-09-21",
         "decidedBy": "demo-director",
-        "decidedByRole": "director"
+        "decidedByRole": "director",
+        "sourceRecordId": "c0ffee00-0000-4000-8000-000000000001"
       },
       "trace": {
         "decisionId": "dec_01M1XHH1M00000000000000001",
@@ -153,6 +154,10 @@ export const PLATFORM_PACK = {
           "label": {
             "en": "Request a corrected August availability report with root cause from the contractor.",
             "ar": "طلب تقرير إتاحية مصحّح لشهر أغسطس من المقاول مع تحليل السبب الجذري."
+          },
+          "native": {
+            "entityType": "commitment",
+            "id": "c0ffee00-0000-4000-8000-000000000001"
           },
           "children": [
             {
@@ -526,7 +531,8 @@ export const PLATFORM_PACK = {
         "owner": "demo-contract-owner",
         "dueOn": "2026-09-21",
         "decidedBy": "demo-director",
-        "decidedByRole": "director"
+        "decidedByRole": "director",
+        "sourceRecordId": "c0ffee00-0000-4000-8000-000000000001"
       },
       "trace": {
         "decisionId": "dec_01M1XHH1M00000000000000001",
@@ -543,6 +549,10 @@ export const PLATFORM_PACK = {
           "label": {
             "en": "Request a corrected August availability report with root cause from the contractor.",
             "ar": "طلب تقرير إتاحية مصحّح لشهر أغسطس من المقاول مع تحليل السبب الجذري."
+          },
+          "native": {
+            "entityType": "commitment",
+            "id": "c0ffee00-0000-4000-8000-000000000001"
           },
           "children": [
             {
@@ -926,7 +936,8 @@ export const PLATFORM_PACK = {
         "owner": "demo-contract-owner",
         "dueOn": "2026-09-21",
         "decidedBy": "demo-director",
-        "decidedByRole": "director"
+        "decidedByRole": "director",
+        "sourceRecordId": "c0ffee00-0000-4000-8000-000000000001"
       },
       "trace": {
         "decisionId": "dec_01M1XHH1M00000000000000001",
@@ -943,6 +954,10 @@ export const PLATFORM_PACK = {
           "label": {
             "en": "Request a corrected August availability report with root cause from the contractor.",
             "ar": "طلب تقرير إتاحية مصحّح لشهر أغسطس من المقاول مع تحليل السبب الجذري."
+          },
+          "native": {
+            "entityType": "commitment",
+            "id": "c0ffee00-0000-4000-8000-000000000001"
           },
           "children": [
             {

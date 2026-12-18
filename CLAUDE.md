@@ -69,7 +69,7 @@ index.html         application shell
 server.mjs         host: loads config, composes the application, serves static files + API with structured logs and graceful shutdown
 Dockerfile, infra/docker-compose.yml, .env.example, .github/workflows/ci.yml   runtime and CI infrastructure
 infra/sql/         schema for RailMind-owned tables (audit rows append-only by trigger)
-tests/             node:test suites (172 tests; the live PostgreSQL test is skipped unless DATABASE_URL is set)
+tests/             node:test suites (173 tests; the live PostgreSQL test is skipped unless DATABASE_URL is set)
 scripts/           build-web-data.mjs, check-web-data.mjs, check-portfolio.mjs, package-smoke.mjs
 docs/              product authority, architecture, data contract, pilot plan, status, reviews, deployment; ADR-004 portfolio integration; contracts/PLATFORM_CONTRACT.md (cross-domain contract)
 infra/             optional PostgreSQL + pgvector compose file

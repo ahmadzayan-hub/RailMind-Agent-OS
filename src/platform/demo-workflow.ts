@@ -137,7 +137,7 @@ export async function runPlatformDemoWorkflow(options: PlatformWorkflowOptions =
 
   // 6. ExecFlow records the director's decision against the exception.
   const decision = decisionRecordedEvent(
-    { kind: 'decision', text: 'Request a corrected August availability report with root cause from the contractor.', owner: 'demo-contract-owner', due: '2026-09-21' },
+    { id: 'c0ffee00-0000-4000-8000-000000000001', kind: 'decision', text: 'Request a corrected August availability report with root cause from the contractor.', owner: 'demo-contract-owner', due: '2026-09-21' },
     { eventId: ulid(T.decision, 100), at: T.decision, classification, decisionUlid: ulid(T.decision, 1), exceptionRef, textAr: 'طلب تقرير إتاحية مصحّح لشهر أغسطس من المقاول مع تحليل السبب الجذري.', decidedBy: 'demo-director', decidedByRole: 'director' },
   );
   steps.push({ step: 'decision.recorded', domain: 'execflow', result: await hub.receive(decision) });

@@ -228,6 +228,8 @@ export interface DecisionRecordedPayload {
   dueOn: string;
   decidedBy: string;
   decidedByRole: string;
+  /** ExecFlow's own record id, when known. Lets the shell open the record itself (`#/commitments?focus=<id>`). */
+  sourceRecordId?: string;
 }
 
 export interface EventPayloads {

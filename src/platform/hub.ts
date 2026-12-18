@@ -376,7 +376,7 @@ export class PlatformHub {
         this.#put({ ...base, label: event.payload.title });
         break;
       case 'decision.recorded':
-        this.#put({ ...base, label: event.payload.text });
+        this.#put({ ...base, label: event.payload.text, ...(event.payload.sourceRecordId ? { native: { entityType: 'commitment', id: event.payload.sourceRecordId } } : {}) });
         break;
     }
   }

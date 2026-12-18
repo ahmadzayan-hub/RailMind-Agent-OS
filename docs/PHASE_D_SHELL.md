@@ -14,13 +14,13 @@ One entry point. RailMind links to each domain by deep link that carries the evi
 |---|---|---|---|
 | VERTEX | React Router (BrowserRouter) | `/dashboard`, `/submissions/:id` | Yes, for a finding: opens the submission that carries it |
 | Mutabasir | Next.js app router | `/projects` | No. The evidence object carries the source document id, not the project id |
-| ExecFlow | Hash views | `#/portfolio`, `#/commitments` | No. ExecFlow has view routes only |
+| ExecFlow | Hash views | `#/portfolio`, `#/commitments`, `#/commitments?focus=<id>` | Yes, when the decision event carries the ExecFlow record id (`sourceRecordId`). The record opens only on the browser that holds the register |
 
 2. **Configuration.** `RAILMIND_DOMAIN_VERTEX_URL`, `RAILMIND_DOMAIN_MUTABASIR_URL` and `RAILMIND_DOMAIN_EXECFLOW_URL`. A base URL must use https; http is accepted on localhost only. Credentials, query strings and fragments are refused and the server does not start. An unset domain has no link, and the shell says so instead of guessing a host.
 3. **API.** `GET /api/platform/shell` returns the directory. `GET /api/platform/workflow-demo` now returns `links`, one deep link per domain record in the trace, keyed by `EvidenceRef` key.
 4. **Shared navigation.** A "Platform domains" section in the sidebar lists the three domains. A configured domain opens in a new tab; an unconfigured one is shown as not configured.
 5. **Links in the decision trace.** Every VERTEX, Mutabasir and ExecFlow record in the evidence chain has an "Open in" link, or a "link not configured" note. The link title says whether it opens the record itself or only the domain page.
-6. **Focus parameters.** Every link carries `rm_entity`, `rm_ref` and `rm_lang`. No domain reads them yet.
+6. **Focus parameters.** Every link carries `rm_entity`, `rm_ref` and `rm_lang`. ExecFlow reads `rm_lang` and its own `focus`; VERTEX and Mutabasir do not read them yet.
 
 ## 3. Safety rules kept
 
@@ -37,11 +37,11 @@ Assumptions: each domain is deployed at its own origin, and the person opening a
 
 Gaps that keep the exit gate open:
 
-1. **Domain side not done.** No domain reads `rm_entity`, `rm_ref` or `rm_lang`, and no domain links back to RailMind. One entry point needs both directions.
-2. **ExecFlow has no record route.** A decision opens the commitments register, not the decision. ExecFlow needs a route such as `#/commitments?focus=<id>`.
+1. **Domain side partly done.** ExecFlow reads the link and links back. VERTEX and Mutabasir do not yet. One entry point needs both directions on every domain.
+2. **ExecFlow record route: done on 2026-12-18** in the ExecFlow repository (branch `claude/blissful-mayer-dxqd7h`, `docs/railmind-links.md`). ExecFlow reads `focus` and `rm_lang`, highlights the record without editing it, and shows "Back to RailMind" when `VITE_RAILMIND_URL` is set. Remaining limit: the ExecFlow register is local to one browser, so a link reaches the record only there, and ExecFlow does not yet publish `decision.recorded` events itself.
 3. **Mutabasir evidence has no project id.** Adding an optional project reference to the evidence envelope needs Mutabasir's agreement as owner of `EvidenceObject`.
 4. **No hosted domain URLs are known.** Nothing in this repository names a deployed domain host, and none was invented.
 
 ## 5. Recommended next step
 
-Give each domain one small change in its own repository: read `rm_lang`, highlight the record named by `rm_entity` where a route exists, and add a "Back to RailMind" link. Start with ExecFlow, because a decision without a record-level link weakens the trace most.
+Make the same change in VERTEX: read `rm_lang` on `/submissions/:id`, highlight the finding named by `rm_entity`, and add "Back to RailMind". Mutabasir follows once the evidence object can carry its project id.

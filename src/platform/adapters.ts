@@ -140,6 +140,8 @@ export function vertexApprovalEvent(
 
 /** Fields of an ExecFlow `Candidate` (exeflow/src/commitments/register.ts) that cross the boundary. */
 export interface ExecflowCandidateLike {
+  /** `Commitment.id` once the candidate is saved in the ExecFlow register. */
+  id?: string;
   kind: 'action' | 'decision';
   text: string;
   owner: string | null;
@@ -170,6 +172,7 @@ export function decisionRecordedEvent(
       dueOn: candidate.due,
       decidedBy: base.decidedBy,
       decidedByRole: base.decidedByRole,
+      ...(candidate.id ? { sourceRecordId: candidate.id } : {}),
     },
   };
 }
