@@ -191,6 +191,7 @@ Rules:
 1. Every user-facing string that crosses a boundary has Arabic and English values. Arabic is the default and the layout is RTL first.
 2. Numbers are carried as numbers with a unit field, never as formatted strings.
 3. Dates are ISO 8601 in transport and formatted only at display.
+4. Deep links (added 2026-12-18 for ADR-004 Phase D; additive, no version change). The shell opens a domain page with three query parameters: `rm_entity` (the platform id), `rm_ref` (the `EvidenceRef` key `sourceSystem:entityType:entityId`) and `rm_lang` (`ar` or `en`). A domain may use them to highlight the record and set the language. A domain must ignore parameters it does not support and must never act on them: a deep link opens a page and changes nothing.
 
 ## 9. Versioning
 

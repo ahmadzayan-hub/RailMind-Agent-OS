@@ -2,6 +2,65 @@
 // Source: src/web/platform-pack.ts via `npm run build:web-data`. Verified by `npm run check:web-data`.
 // Synthetic cross-domain workflow (ADR-004 Phase C). Every value is invented; the KPI definition is demo_only.
 export const PLATFORM_PACK = {
+  "domains": [
+    {
+      "domain": "vertex",
+      "name": {
+        "ar": "VERTEX",
+        "en": "VERTEX"
+      },
+      "role": {
+        "ar": "امتثال التقديمات للعقد",
+        "en": "Submission compliance"
+      },
+      "configured": false,
+      "home": {
+        "domain": "vertex",
+        "status": "not_configured",
+        "href": null,
+        "precision": null,
+        "note": "No base URL is configured for vertex."
+      }
+    },
+    {
+      "domain": "mutabasir",
+      "name": {
+        "ar": "متبصّر",
+        "en": "Mutabasir"
+      },
+      "role": {
+        "ar": "استخراج الأدلة من المستندات",
+        "en": "Document evidence"
+      },
+      "configured": false,
+      "home": {
+        "domain": "mutabasir",
+        "status": "not_configured",
+        "href": null,
+        "precision": null,
+        "note": "No base URL is configured for mutabasir."
+      }
+    },
+    {
+      "domain": "execflow",
+      "name": {
+        "ar": "ExecFlow",
+        "en": "ExecFlow"
+      },
+      "role": {
+        "ar": "القرارات والالتزامات",
+        "en": "Decisions and commitments"
+      },
+      "configured": false,
+      "home": {
+        "domain": "execflow",
+        "status": "not_configured",
+        "href": null,
+        "precision": null,
+        "note": "No base URL is configured for execflow."
+      }
+    }
+  ],
   "variants": {
     "approved": {
       "synthetic": true,
@@ -124,6 +183,10 @@ export const PLATFORM_PACK = {
                   "label": {
                     "en": "Contractor-reported availability does not match the platform KPI",
                     "ar": "الإتاحية التي أبلغ عنها المقاول لا تطابق مؤشر المنصة"
+                  },
+                  "native": {
+                    "entityType": "submission",
+                    "id": "DEMO-SUBMISSION-2026-08"
                   },
                   "children": [
                     {
@@ -364,6 +427,29 @@ export const PLATFORM_PACK = {
         "unresolved": [],
         "decisionGrade": true,
         "reasons": []
+      },
+      "links": {
+        "execflow:decision:dec_01M1XHH1M00000000000000001": {
+          "domain": "execflow",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for execflow."
+        },
+        "vertex:finding:fnd_01M1TXDCT00000000000000001": {
+          "domain": "vertex",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for vertex."
+        },
+        "mutabasir:evidence_object:ev_01M1RCQKM00000000000000001": {
+          "domain": "mutabasir",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for mutabasir."
+        }
       }
     },
     "conditional": {
@@ -487,6 +573,10 @@ export const PLATFORM_PACK = {
                   "label": {
                     "en": "Contractor-reported availability does not match the platform KPI",
                     "ar": "الإتاحية التي أبلغ عنها المقاول لا تطابق مؤشر المنصة"
+                  },
+                  "native": {
+                    "entityType": "submission",
+                    "id": "DEMO-SUBMISSION-2026-08"
                   },
                   "children": [
                     {
@@ -729,6 +819,29 @@ export const PLATFORM_PACK = {
         "reasons": [
           "Exception is not decision-grade: Finding has no recorded approval."
         ]
+      },
+      "links": {
+        "execflow:decision:dec_01M1XHH1M00000000000000001": {
+          "domain": "execflow",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for execflow."
+        },
+        "vertex:finding:fnd_01M1TXDCT00000000000000001": {
+          "domain": "vertex",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for vertex."
+        },
+        "mutabasir:evidence_object:ev_01M1RCQKM00000000000000001": {
+          "domain": "mutabasir",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for mutabasir."
+        }
       }
     },
     "changeEvidence": {
@@ -860,6 +973,10 @@ export const PLATFORM_PACK = {
                   "label": {
                     "en": "Contractor-reported availability does not match the platform KPI",
                     "ar": "الإتاحية التي أبلغ عنها المقاول لا تطابق مؤشر المنصة (معدّل)"
+                  },
+                  "native": {
+                    "entityType": "submission",
+                    "id": "DEMO-SUBMISSION-2026-08"
                   },
                   "children": [
                     {
@@ -1113,6 +1230,29 @@ export const PLATFORM_PACK = {
         "reasons": [
           "Exception is not decision-grade: Finding has no recorded approval."
         ]
+      },
+      "links": {
+        "execflow:decision:dec_01M1XHH1M00000000000000001": {
+          "domain": "execflow",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for execflow."
+        },
+        "vertex:finding:fnd_01M1V9DXG00000000000000001": {
+          "domain": "vertex",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for vertex."
+        },
+        "mutabasir:evidence_object:ev_01M1RCQKM00000000000000001": {
+          "domain": "mutabasir",
+          "status": "not_configured",
+          "href": null,
+          "precision": null,
+          "note": "No base URL is configured for mutabasir."
+        }
       }
     }
   }

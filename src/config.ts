@@ -1,4 +1,5 @@
 import type { DataClassification } from './agent-os/contracts.ts';
+import { normaliseBases, type DomainBases } from './platform/shell.ts';
 
 /**
  * Typed runtime configuration read from environment variables. Missing values
@@ -20,6 +21,8 @@ export interface AppConfig {
   contractRepositoryPath: string | null;
   /** Reporting scope: the contract and period the deployment serves. Null selects the synthetic demo scope. */
   scope: { contractId: string; periodStart: string; periodEnd: string } | null;
+  /** Base URLs of the domain applications the shell links to (ADR-004 Phase D). Unset means no link. */
+  domains: DomainBases;
 }
 
 type Env = Readonly<Record<string, string | undefined>>;
@@ -61,6 +64,7 @@ export function loadConfig(env: Env): AppConfig {
     condition: { baseUrl: env.CONDITION_BASE_URL?.trim() || null, apiKey: env.CONDITION_API_KEY?.trim() || undefined },
     contractRepositoryPath: env.CONTRACT_REPOSITORY_PATH?.trim() || null,
     scope: scope(env),
+    domains: normaliseBases({ vertex: env.RAILMIND_DOMAIN_VERTEX_URL, mutabasir: env.RAILMIND_DOMAIN_MUTABASIR_URL, execflow: env.RAILMIND_DOMAIN_EXECFLOW_URL }),
   };
 }
 

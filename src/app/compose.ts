@@ -177,7 +177,7 @@ export async function composeApplication(config: AppConfig, overrides: ComposeOv
   const portfolio = new PortfolioService(createSyntheticPortfolioProvider(), { now: overrides.now, publicBuild: config.mode === 'demo' });
 
   return {
-    api: { reportStore, auditLog, memoryStore, seedReport, persistence, runtime, classification: config.classification, now: overrides.now, tokenDirectory: createTokenDirectory(config.usersJson), healthCheck: overrides.database ? async () => { await overrides.database?.query('SELECT 1'); } : undefined, controlTower, scope, mode: providers.mode, ledger, portfolio, reports, gis, contract, reviewStore, knowledge, ...(config.mode === 'production' ? {} : { platformDemo: runPlatformDemoWorkflow }) },
+    api: { reportStore, auditLog, memoryStore, seedReport, persistence, runtime, classification: config.classification, now: overrides.now, tokenDirectory: createTokenDirectory(config.usersJson), healthCheck: overrides.database ? async () => { await overrides.database?.query('SELECT 1'); } : undefined, controlTower, scope, mode: providers.mode, ledger, portfolio, reports, gis, contract, reviewStore, knowledge, domainBases: config.domains, ...(config.mode === 'production' ? {} : { platformDemo: runPlatformDemoWorkflow }) },
     runtime,
     providers,
     controlTower,

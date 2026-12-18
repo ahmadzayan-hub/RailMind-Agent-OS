@@ -101,6 +101,8 @@ One authority per figure. A domain that is not the authority may display the fig
 
 Phase C progress (2026-12-17): the synthetic workflow runs inside RailMind with domain adapters that mirror each repository's native shapes. See [PHASE_C_WORKFLOW.md](./PHASE_C_WORKFLOW.md). The domain repositories do not publish events yet.
 
+Phase D progress (2026-12-18): the RailMind side of the shell exists. Configured domains appear in a shared bilingual navigation, and every domain record in the decision trace links to the domain that owns it. ExecFlow and Mutabasir links are view-level today. The domain side (accepting focus parameters and linking back) is open. See [PHASE_D_SHELL.md](./PHASE_D_SHELL.md).
+
 Phase C comes before Phase D on purpose. A shell without a working cross-domain workflow is a menu, not a platform.
 
 ## 8. Consequences

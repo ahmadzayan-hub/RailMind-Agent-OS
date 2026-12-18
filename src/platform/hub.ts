@@ -1,6 +1,7 @@
 import type { EvidenceRef } from '../agent-os/contracts.ts';
 import type { AuditLog } from '../audit/log.ts';
 import type { DecisionLedger } from '../ledger/contracts.ts';
+import type { NativeKey } from './shell.ts';
 import {
   EVENT_PRODUCERS,
   evidenceFingerprint,
@@ -44,6 +45,8 @@ export interface IndexedEntity {
   label?: LocalizedText;
   figure?: Figure;
   document?: Pick<EvidenceObject, 'source_document_id' | 'source_version' | 'source_type' | 'page' | 'section' | 'locator' | 'extracted_text' | 'source_hash'>;
+  /** The owning domain's own key for the record, when it differs from the platform id (used for deep links). */
+  native?: NativeKey;
 }
 
 export type IntakeResult =
@@ -59,6 +62,7 @@ export interface TraceNode {
   label?: LocalizedText;
   figure?: Figure;
   document?: IndexedEntity['document'];
+  native?: NativeKey;
   children: readonly TraceNode[];
 }
 
@@ -239,6 +243,7 @@ export class PlatformHub {
       ...(entity.label ? { label: entity.label } : {}),
       ...(entity.figure ? { figure: entity.figure } : {}),
       ...(entity.document ? { document: entity.document } : {}),
+      ...(entity.native ? { native: entity.native } : {}),
       children,
     };
     if (entity.figure) {
@@ -361,7 +366,7 @@ export class PlatformHub {
         this.#put({ ...base, label: event.payload.name, figure: event.payload.figure });
         break;
       case 'finding.recorded':
-        this.#put({ ...base, label: event.payload.title });
+        this.#put({ ...base, label: event.payload.title, native: { entityType: 'submission', id: event.payload.submissionId } });
         break;
       case 'approval.recorded':
         this.#approvals.push(event.payload);

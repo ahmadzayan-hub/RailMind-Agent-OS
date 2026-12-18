@@ -51,6 +51,8 @@ const platformTarget = new URL('../web/data/platform-pack.js', import.meta.url);
 const platform = await buildPlatformPack();
 assert.equal(readFileSync(platformTarget, 'utf8'), renderPlatformPackModule(platform), 'web/data/platform-pack.js has drifted from the platform workflow. Run `npm run build:web-data` and commit the result.');
 const { approved, conditional, changeEvidence } = platform.variants;
+assert.ok(JSON.stringify(platform).match(/https?:\/\//) === null, 'the public platform pack must not carry any domain URL');
+assert.ok(Object.values(approved.links).length >= 3 && Object.values(approved.links).every((l) => l.status === 'not_configured'), 'public pack links must report not_configured');
 assert.equal(approved.synthetic, true);
 assert.equal(approved.trace.decisionGrade, true, 'the approved variant must be decision-grade');
 assert.equal(conditional.trace.decisionGrade, false, 'a conditional approval is not approval');

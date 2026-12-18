@@ -1,6 +1,7 @@
 import { AGENT_CATALOG } from '../agent-os/catalog.ts';
 import type { PlatformWorkflowOptions, PlatformWorkflowResult } from '../platform/demo-workflow.ts';
 import type { VertexApprovalStatus } from '../platform/contract.ts';
+import { deepLinksForTrace, domainDirectory, type DomainBases } from '../platform/shell.ts';
 import type { ActionMode, AgentTask, DataClassification, HumanApproval, RiskClass } from '../agent-os/contracts.ts';
 import type { EvidenceRef } from '../agent-os/contracts.ts';
 import { createExecutionPlan } from '../agent-os/kernel.ts';
@@ -71,6 +72,8 @@ export interface ApiDependencies {
   knowledge?: KnowledgeReadPort;
   /** Synthetic cross-domain workflow (ADR-004 Phase C). Absent in production. */
   platformDemo?: (options: PlatformWorkflowOptions) => Promise<PlatformWorkflowResult>;
+  /** Base URLs of the domain applications the shell links to. Absent or empty means no outbound links. */
+  domainBases?: DomainBases;
 }
 
 /** Structural subset of Node's IncomingMessage/ServerResponse so src/ stays runtime-neutral. */
@@ -99,6 +102,10 @@ class HttpError extends Error {
     super(message);
     this.status = status;
   }
+}
+
+function langOf(query: URLSearchParams): 'ar' | 'en' {
+  return query.get('lang') === 'en' ? 'en' : 'ar';
 }
 
 function send(res: ApiResponse, status: number, body: unknown): void {
@@ -574,7 +581,12 @@ export function createApiHandler(deps: ApiDependencies): ApiHandler {
       const approval = query.get('vertexApproval') ?? 'approved';
       if (!['approved', 'conditional', 'pending', 'rejected'].includes(approval)) throw new HttpError(400, 'vertexApproval must be approved, conditional, pending or rejected.');
       const changeEvidenceAfterApproval = query.get('changeEvidence') === 'true';
-      return { status: 200, body: await deps.platformDemo({ vertexApproval: approval as VertexApprovalStatus, changeEvidenceAfterApproval }) };
+      const result = await deps.platformDemo({ vertexApproval: approval as VertexApprovalStatus, changeEvidenceAfterApproval });
+      return { status: 200, body: { ...result, links: deepLinksForTrace(result.trace.root, deps.domainBases ?? {}, langOf(query)) } };
+    }
+    if (method === 'GET' && path === '/api/platform/shell') {
+      await require(principal, 'report.read', 'platform-shell', contractScope());
+      return { status: 200, body: { domains: domainDirectory(deps.domainBases ?? {}, langOf(query)) } };
     }
     if (method === 'GET' && path === '/api/ledger') {
       await require(principal, 'ledger.read', 'ledger', contractScope());

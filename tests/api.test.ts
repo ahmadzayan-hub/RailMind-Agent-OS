@@ -522,7 +522,7 @@ test('API knowledge retrieval lists and searches within the deployment classific
 test('API serves the synthetic platform workflow read-only and fails closed without it', async () => {
   const { composeApplication } = await import('../src/app/compose.ts');
   const { loadConfig } = await import('../src/config.ts');
-  const app = await composeApplication(loadConfig({}), { now: () => '2026-09-09T12:00:00Z' });
+  const app = await composeApplication(loadConfig({ RAILMIND_DOMAIN_VERTEX_URL: 'https://vertex.example.test' }), { now: () => '2026-09-09T12:00:00Z' });
   const handler = createApiHandler(app.api);
   const server = createServer(async (req, res) => { if (await handler(req, res)) return; res.writeHead(404); res.end(); });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -538,6 +538,14 @@ test('API serves the synthetic platform workflow read-only and fails closed with
     assert.equal(ok.json.synthetic, true);
     assert.equal(ok.json.trace.decisionGrade, true);
     assert.equal(ok.json.trace.figures.length, 2);
+    const links = Object.values(ok.json.links as Record<string, { domain: string; status: string; href: string | null }>);
+    assert.ok(links.some((l) => l.domain === 'vertex' && l.status === 'available' && l.href?.startsWith('https://vertex.example.test/submissions/')));
+    assert.ok(links.filter((l) => l.domain !== 'vertex').every((l) => l.status === 'not_configured' && l.href === null));
+    const shell = await get('/api/platform/shell?lang=en');
+    assert.equal(shell.status, 200);
+    assert.deepEqual(shell.json.domains.map((d: { domain: string; configured: boolean }) => [d.domain, d.configured]), [['vertex', true], ['mutabasir', false], ['execflow', false]]);
+    assert.equal(shell.json.domains[0].home.href, 'https://vertex.example.test/dashboard?rm_lang=en');
+    assert.equal((await get('/api/platform/shell', null)).status, 401);
     const conditional = await get('/api/platform/workflow-demo?vertexApproval=conditional');
     assert.equal(conditional.json.trace.decisionGrade, false);
     assert.equal((await get('/api/platform/workflow-demo?vertexApproval=maybe')).status, 400);
@@ -546,6 +554,8 @@ test('API serves the synthetic platform workflow read-only and fails closed with
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
+
+  assert.throws(() => loadConfig({ RAILMIND_DOMAIN_EXECFLOW_URL: 'http://execflow.example.test' }), /https/);
 
   const { call, close } = await startApi();
   try {

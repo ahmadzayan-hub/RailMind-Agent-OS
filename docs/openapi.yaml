@@ -212,10 +212,19 @@ paths:
       parameters:
         - { in: query, name: vertexApproval, schema: { type: string, enum: [approved, conditional, pending, rejected] } }
         - { in: query, name: changeEvidence, schema: { type: boolean } }
+        - { in: query, name: lang, schema: { type: string, enum: [ar, en] } }
       responses:
-        '200': { description: Workflow steps, ids and decision trace }
+        '200': { description: Workflow steps, ids, decision trace and deep links to each domain record keyed by EvidenceRef key }
         '400': { description: Invalid vertexApproval }
         '503': { description: Not available in this deployment (production) }
+  /api/platform/shell:
+    get:
+      summary: Platform shell directory (ADR-004 Phase D). Each domain with its home deep link, or not_configured when no base URL is set.
+      parameters:
+        - { in: query, name: lang, schema: { type: string, enum: [ar, en] } }
+      responses:
+        '200': { description: Domains with name, role, configured flag and home link }
+        '401': { description: Missing or invalid bearer token }
   /api/report/transition:
     post:
       summary: Execute a report state-machine transition (actor taken from the token)

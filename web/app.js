@@ -364,10 +364,11 @@ async function loadIdentity() {
     try { state.auth.token = sessionStorage.getItem('railmind.token'); } catch { /* storage unavailable */ }
     if (state.auth.token) {
       const me = await api('/api/auth/me');
-      if (me.status === 200) { state.auth.principal = me.json.principal; state.auth.permissions = me.json.permissions; } else setToken(null);
+      if (me.status === 200) { state.auth.principal = me.json.principal; state.auth.permissions = me.json.permissions; await loadShell(); } else setToken(null);
     }
   } catch { state.auth.mode = null; }
   renderIdentity();
+  renderDomainNav();
 }
 
 async function signIn(token) {
@@ -378,10 +379,12 @@ async function signIn(token) {
   toast(tx('signedIn'));
   renderIdentity();
   renderPredictiveAlerts();
+  await loadShell();
+  renderDomainNav();
   await loadLive();
 }
 
-function signOut() { traceState.live = {}; traceState.source = 'static'; setToken(null); toast(tx('signedOut')); renderIdentity(); state.live = { ...state.live, available: false }; state.predictive = { loadedAt: null, assessments: null, runRef: null }; pack = DEMO_PACK; dataSource = 'static'; state.telemetry.index = pack.timeline.length - 1; renderAll(); renderTelemetry(); }
+function signOut() { traceState.live = {}; traceState.source = 'static'; traceState.domains = null; setToken(null); toast(tx('signedOut')); renderIdentity(); state.live = { ...state.live, available: false }; state.predictive = { loadedAt: null, assessments: null, runRef: null }; pack = DEMO_PACK; dataSource = 'static'; state.telemetry.index = pack.timeline.length - 1; renderAll(); renderTelemetry(); }
 
 function renderIdentity() {
   const p = state.auth.principal;
@@ -902,7 +905,7 @@ function applyLanguage() {
   if (state.gis.selected) openGisInspector(state.gis.selected);
 }
 
-function renderAll() { renderPredictiveAlerts(); renderKpis(); renderDecisions(); renderExceptionTable(); renderAssets(); renderContract(); renderReports(); renderAgents(); renderPulse(); renderEvidenceChain(); renderGisText(); applyGisFilters(); renderTrace(); }
+function renderAll() { renderPredictiveAlerts(); renderKpis(); renderDecisions(); renderExceptionTable(); renderAssets(); renderContract(); renderReports(); renderAgents(); renderPulse(); renderEvidenceChain(); renderGisText(); applyGisFilters(); renderTrace(); renderDomainNav(); }
 
 function switchView(view) { if (view === 'trace') loadTraceLive().then(renderTrace); $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view)); $$('.view').forEach((s) => s.classList.toggle('active', s.id === `view-${view}`)); $('#app-shell').classList.remove('menu-open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
@@ -923,6 +926,8 @@ const traceCopy = {
     drawerTitle: 'مصدر الرقم', docTitle: 'مستند المقاول', page: 'الصفحة', section: 'القسم', quote: 'النص كما ورد', version: 'نسخة المستند', hash: 'بصمة المحتوى', evidenceId: 'معرّف الدليل',
     maximoTitle: 'سجلات Maximo خلف المؤشر', entity: 'السجل', observed: 'وقت الرصد', syntheticNote: 'بيانات تجريبية. لا يوجد اتصال بأي نظام مصدر.',
     roleDirector: 'مدير', roleContract: 'مدير عقود', loadFailed: 'تعذّر تحميل التتبع من الواجهة، وتُعرض الحزمة الثابتة.',
+    openIn: 'افتح في', linkOff: 'رابط المجال غير مهيأ', viewLevel: 'يفتح الصفحة العامة للمجال لا السجل نفسه', entityLevel: 'يفتح السجل نفسه في المجال',
+    domainsTitle: 'مجالات المنصة', domainsOff: 'غير مهيأ', domainsNote: 'روابط فقط. لا كتابة ولا تضمين لأي مجال.',
   },
   en: {
     kicker: 'Cross-domain workflow · synthetic', title: 'Decision trace', description: 'From the contractor document to the director decision: every figure opens its source. All values are invented and the KPI definition is demo only.',
@@ -935,6 +940,8 @@ const traceCopy = {
     drawerTitle: 'Figure source', docTitle: 'Contractor document', page: 'Page', section: 'Section', quote: 'Text as written', version: 'Document version', hash: 'Content hash', evidenceId: 'Evidence id',
     maximoTitle: 'Maximo records behind the KPI', entity: 'Record', observed: 'Observed at', syntheticNote: 'Synthetic data. No source system is connected.',
     roleDirector: 'Director', roleContract: 'Contract manager', loadFailed: 'Could not load the trace from the API; showing the static pack.',
+    openIn: 'Open in', linkOff: 'Domain link not configured', viewLevel: 'Opens the domain page, not the record itself', entityLevel: 'Opens the record itself in the domain',
+    domainsTitle: 'Platform domains', domainsOff: 'Not configured', domainsNote: 'Links only. No domain is written to or embedded.',
   },
 };
 const tc = (key) => traceCopy[state.language][key];
@@ -961,8 +968,36 @@ const reasonText = (r) => { const hit = reasonPatterns.find(([re]) => re.test(r)
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const loc = (text) => (text ? escapeHtml(text[state.language] ?? text.en ?? '') : '');
 const flattenTrace = (node) => [node, ...node.children.flatMap(flattenTrace)];
+const refKeyOf = (ref) => `${ref.sourceSystem}:${ref.entityType}:${ref.entityId}`;
+/* Only links the platform built are followed, and only to https or a loopback host. */
+const safeHref = (href) => (typeof href === 'string' && /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(href) ? href : null);
+const domainLink = (link, label) => {
+  const href = link?.status === 'available' ? safeHref(link.href) : null;
+  if (!href) return `<small class="trace-link trace-link--off">${tc('linkOff')}</small>`;
+  return `<a class="trace-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${tc(link.precision === 'entity' ? 'entityLevel' : 'viewLevel')}">${label} ↗</a>`;
+};
 
-const traceState = { variant: 'approved', live: {}, source: 'static' };
+const traceState = { variant: 'approved', live: {}, source: 'static', domains: null };
+
+async function loadShell() {
+  if (!state.auth.token) { traceState.domains = null; return; }
+  try {
+    const result = await api(`/api/platform/shell?lang=${state.language}`);
+    traceState.domains = result.status === 200 && Array.isArray(result.json?.domains) ? result.json.domains : null;
+  } catch { traceState.domains = null; }
+}
+
+function renderDomainNav() {
+  const box = $('#domain-nav');
+  if (!box) return;
+  const domains = traceState.domains ?? PLATFORM_PACK.domains;
+  const rows = domains.map((d) => {
+    const href = d.home.status === 'available' ? safeHref(d.home.href) : null;
+    const body = `<span class="domain-nav__dot domain-nav__dot--${d.domain}"></span><span><b>${loc(d.name)}</b><small>${href ? loc(d.role) : tc('domainsOff')}</small></span>`;
+    return href ? `<a class="domain-nav__item" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${body}<i aria-hidden="true">↗</i></a>` : `<span class="domain-nav__item domain-nav__item--off" aria-disabled="true">${body}</span>`;
+  }).join('');
+  box.innerHTML = `<p class="domain-nav__title">${tc('domainsTitle')}</p>${rows}<small class="domain-nav__note">${tc('domainsNote')}</small>`;
+}
 
 function currentTrace() { return traceState.live[traceState.variant] ?? PLATFORM_PACK.variants[traceState.variant]; }
 
@@ -998,7 +1033,7 @@ function renderTrace() {
     const maximo = n.children.filter((c) => c.kind === 'source_record');
     const open = n.kind === 'document_evidence' ? 'document' : maximo.length ? 'maximo' : null;
     const name = entityNames[n.ref.entityType]?.[state.language] ?? n.ref.entityType;
-    const row = `<li class="trace-node" style="--depth:${depth}"><span class="trace-domain trace-domain--${n.producer ?? 'railmind'}">${domainNames[n.producer]?.[state.language] ?? n.producer}</span><span><b>${name}</b>${n.label ? `<small>${loc(n.label)}</small>` : ''}<code dir="ltr">${escapeHtml(n.ref.entityId)}</code></span>${n.resolved ? '' : pill('critical', '?')}${open ? `<button type="button" class="text-button" data-trace-open="${open}">${open === 'maximo' ? `${maximo.length} ${tc('records')}` : tc('openSource')} ↗</button>` : ''}</li>`;
+    const row = `<li class="trace-node" style="--depth:${depth}"><span class="trace-domain trace-domain--${n.producer ?? 'railmind'}">${domainNames[n.producer]?.[state.language] ?? n.producer}</span><span><b>${name}</b>${n.label ? `<small>${loc(n.label)}</small>` : ''}<code dir="ltr">${escapeHtml(n.ref.entityId)}</code></span>${n.resolved ? '' : pill('critical', '?')}${open ? `<button type="button" class="text-button" data-trace-open="${open}">${open === 'maximo' ? `${maximo.length} ${tc('records')}` : tc('openSource')} ↗</button>` : ''}${n.producer && n.producer !== 'railmind' ? domainLink(w.links?.[refKeyOf(n.ref)], `${tc('openIn')} ${domainNames[n.producer]?.[state.language] ?? escapeHtml(n.producer)}`) : ''}</li>`;
     return row + n.children.map((c) => chainRow(c, depth + 1)).join('');
   };
   root.innerHTML = `
