@@ -191,7 +191,8 @@ export const PLATFORM_PACK = {
                   },
                   "native": {
                     "entityType": "submission",
-                    "id": "DEMO-SUBMISSION-2026-08"
+                    "id": "DEMO-SUBMISSION-2026-08",
+                    "record": "vertex-local-finding-1"
                   },
                   "children": [
                     {
@@ -586,7 +587,8 @@ export const PLATFORM_PACK = {
                   },
                   "native": {
                     "entityType": "submission",
-                    "id": "DEMO-SUBMISSION-2026-08"
+                    "id": "DEMO-SUBMISSION-2026-08",
+                    "record": "vertex-local-finding-1"
                   },
                   "children": [
                     {
@@ -991,7 +993,8 @@ export const PLATFORM_PACK = {
                   },
                   "native": {
                     "entityType": "submission",
-                    "id": "DEMO-SUBMISSION-2026-08"
+                    "id": "DEMO-SUBMISSION-2026-08",
+                    "record": "vertex-local-finding-1"
                   },
                   "children": [
                     {

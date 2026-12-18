@@ -198,6 +198,8 @@ export interface FindingRecordedPayload {
   contractClauseRef: string | null;
   /** Fingerprint of the evidence the finding relies on; approvals bind to it. */
   evidenceVersion: string;
+  /** VERTEX's own finding id. Lets the shell highlight the finding (`/submissions/<id>?focus=<finding id>`). */
+  sourceRecordId?: string;
   /** A reported figure set against the platform figure. VERTEX cites the KPI; it never recomputes it. */
   comparison?: {
     kpiId: string;

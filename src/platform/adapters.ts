@@ -99,6 +99,7 @@ export function findingRecordedEvent(
       title: { en: finding.title, ar: base.titleAr },
       contractClauseRef: finding.contract_clause_ref,
       evidenceVersion: evidenceFingerprint(base.evidence),
+      sourceRecordId: finding.id,
       ...(base.comparison ? { comparison: base.comparison } : {}),
     },
   };

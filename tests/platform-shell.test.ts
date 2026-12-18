@@ -36,7 +36,8 @@ test('every domain node of the demo trace gets a deep link; source records and R
 
   const finding = values.find((l) => l.domain === 'vertex');
   assert.equal(finding?.precision, 'entity');
-  assert.match(finding?.href ?? '', /^https:\/\/vertex\.example\.test\/submissions\/DEMO-SUBMISSION-2026-08\?rm_entity=fnd_/);
+  assert.match(finding?.href ?? '', /^https:\/\/vertex\.example\.test\/submissions\/DEMO-SUBMISSION-2026-08\?focus=vertex-local-finding-1&rm_entity=fnd_/);
+  assert.match(finding?.note ?? '', /highlights the finding/);
 
   const decision = values.find((l) => l.domain === 'execflow');
   assert.equal(decision?.precision, 'entity');
@@ -68,5 +69,8 @@ test('unsafe entity ids never become links', () => {
   assert.equal(deepLinkFor(ref, undefined, BASES), null);
   const ok = { ...ref, entityId: 'fnd_01' };
   assert.equal(deepLinkFor(ok, { entityType: 'submission', id: '../../admin' }, BASES)?.precision, 'view');
+  const unsafeRecord = deepLinkFor(ok, { entityType: 'submission', id: 'SUB-1', record: 'f1"><x' }, BASES);
+  assert.equal(unsafeRecord?.precision, 'entity');
+  assert.doesNotMatch(unsafeRecord?.href ?? '', /focus=/);
   assert.equal(refKey(ok).includes('fnd_01'), true);
 });

@@ -8,12 +8,12 @@ import { refKey } from './contract.ts';
  * only builds links. A domain without a configured base URL has no link.
  *
  * Routes below are the routes each repository serves today, read from source:
- * - VERTEX (React Router, BrowserRouter): /dashboard, /submissions/:id, /kpi, /obligations
+ * - VERTEX (React Router, BrowserRouter): /dashboard, /submissions/:id, /submissions/:id?focus=<finding id>, /kpi, /obligations
  * - Mutabasir (Next.js app router): /projects, /projects/[id]
  * - ExecFlow (hash views): #/portfolio, #/commitments, and #/commitments?focus=<record id> for one record
  *
- * Every link carries focus parameters (`rm_entity`, `rm_ref`, `rm_lang`) that a
- * domain may adopt to highlight the record. Domains ignore them today.
+ * Every link carries focus parameters (`rm_entity`, `rm_ref`, `rm_lang`). VERTEX
+ * and ExecFlow read them and `focus` to highlight the record; Mutabasir ignores them today.
  */
 
 export type ShellDomain = 'vertex' | 'mutabasir' | 'execflow';
@@ -46,6 +46,8 @@ export interface DomainEntry {
 export interface NativeKey {
   entityType: string;
   id: string;
+  /** A record inside that entity to highlight, sent as `focus` (a VERTEX finding inside its submission). */
+  record?: string;
 }
 
 const NAMES: Record<ShellDomain, { name: LocalizedText; role: LocalizedText; home: string }> = {
@@ -85,7 +87,7 @@ export function normaliseBases(raw: Readonly<Partial<Record<ShellDomain, string 
 }
 
 interface Focus {
-  /** The domain's own record id, sent as `focus` (ExecFlow). */
+  /** The domain's own record id, sent as `focus` (ExecFlow commitment, VERTEX finding). */
   record?: string;
   entity?: string;
   ref?: EvidenceRef;
@@ -131,7 +133,10 @@ export function deepLinkFor(ref: EvidenceRef, native: NativeKey | undefined, bas
   switch (ref.sourceSystem) {
     case 'vertex': {
       if (native?.entityType === 'submission' && SAFE_ID.test(native.id)) {
-        return build('vertex', bases, `/submissions/${encodeURIComponent(native.id)}`, 'entity', focus, 'Opens the submission that carries the finding; VERTEX has no route for a single finding.');
+        const record = native.record && SAFE_ID.test(native.record) ? native.record : undefined;
+        return record
+          ? build('vertex', bases, `/submissions/${encodeURIComponent(native.id)}`, 'entity', { ...focus, record }, 'Opens the submission and highlights the finding.')
+          : build('vertex', bases, `/submissions/${encodeURIComponent(native.id)}`, 'entity', focus, 'Opens the submission that carries the finding; the VERTEX finding id is not known.');
       }
       if (ref.entityType === 'approval') return build('vertex', bases, '/dashboard', 'view', focus, 'VERTEX has no route for a single approval.');
       return build('vertex', bases, '/dashboard', 'view', focus);

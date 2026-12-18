@@ -12,7 +12,7 @@ One entry point. RailMind links to each domain by deep link that carries the evi
 
 | Domain | Router | Routes used | Record-level link |
 |---|---|---|---|
-| VERTEX | React Router (BrowserRouter) | `/dashboard`, `/submissions/:id` | Yes, for a finding: opens the submission that carries it |
+| VERTEX | React Router (BrowserRouter) | `/dashboard`, `/submissions/:id`, `/submissions/:id?focus=<finding id>` | Yes, for a finding: opens its submission and highlights the finding when the event carries the VERTEX finding id (`sourceRecordId`) |
 | Mutabasir | Next.js app router | `/projects` | No. The evidence object carries the source document id, not the project id |
 | ExecFlow | Hash views | `#/portfolio`, `#/commitments`, `#/commitments?focus=<id>` | Yes, when the decision event carries the ExecFlow record id (`sourceRecordId`). The record opens only on the browser that holds the register |
 
@@ -20,7 +20,7 @@ One entry point. RailMind links to each domain by deep link that carries the evi
 3. **API.** `GET /api/platform/shell` returns the directory. `GET /api/platform/workflow-demo` now returns `links`, one deep link per domain record in the trace, keyed by `EvidenceRef` key.
 4. **Shared navigation.** A "Platform domains" section in the sidebar lists the three domains. A configured domain opens in a new tab; an unconfigured one is shown as not configured.
 5. **Links in the decision trace.** Every VERTEX, Mutabasir and ExecFlow record in the evidence chain has an "Open in" link, or a "link not configured" note. The link title says whether it opens the record itself or only the domain page.
-6. **Focus parameters.** Every link carries `rm_entity`, `rm_ref` and `rm_lang`. ExecFlow reads `rm_lang` and its own `focus`; VERTEX and Mutabasir do not read them yet.
+6. **Focus parameters.** Every link carries `rm_entity`, `rm_ref` and `rm_lang`. ExecFlow and VERTEX read `rm_lang` and their own `focus`; Mutabasir does not read them yet.
 
 ## 3. Safety rules kept
 
@@ -37,11 +37,12 @@ Assumptions: each domain is deployed at its own origin, and the person opening a
 
 Gaps that keep the exit gate open:
 
-1. **Domain side partly done.** ExecFlow reads the link and links back. VERTEX and Mutabasir do not yet. One entry point needs both directions on every domain.
+1. **Domain side partly done.** ExecFlow and VERTEX read the link and link back. Mutabasir does not yet. One entry point needs both directions on every domain.
 2. **ExecFlow record route: done on 2026-12-18** in the ExecFlow repository (branch `claude/blissful-mayer-dxqd7h`, `docs/railmind-links.md`). ExecFlow reads `focus` and `rm_lang`, highlights the record without editing it, and shows "Back to RailMind" when `VITE_RAILMIND_URL` is set. Remaining limit: the ExecFlow register is local to one browser, so a link reaches the record only there, and ExecFlow does not yet publish `decision.recorded` events itself.
-3. **Mutabasir evidence has no project id.** Adding an optional project reference to the evidence envelope needs Mutabasir's agreement as owner of `EvidenceObject`.
-4. **No hosted domain URLs are known.** Nothing in this repository names a deployed domain host, and none was invented.
+3. **VERTEX finding route: done on 2026-12-18** in the VERTEX repository (branch `claude/blissful-mayer-dxqd7h`, `docs/railmind-links.md`). VERTEX reads `focus`, `rm_entity` and `rm_lang` on `/submissions/:id`, highlights and focuses the finding, says so when no finding matches, and shows "Back to RailMind" when `VITE_RAILMIND_URL` is set. The link keeps its query string through VERTEX sign-in. Remaining limits: a person still signs in to VERTEX separately, and VERTEX does not publish `finding.recorded` events itself.
+4. **Mutabasir evidence has no project id.** Adding an optional project reference to the evidence envelope needs Mutabasir's agreement as owner of `EvidenceObject`.
+5. **No hosted domain URLs are known.** Nothing in this repository names a deployed domain host, and none was invented.
 
 ## 5. Recommended next step
 
-Make the same change in VERTEX: read `rm_lang` on `/submissions/:id`, highlight the finding named by `rm_entity`, and add "Back to RailMind". Mutabasir follows once the evidence object can carry its project id.
+Agree with the Mutabasir owner an optional project reference on `EvidenceObject`, then make the same change in Mutabasir: open `/projects/[id]`, read `rm_lang`, and add "Back to RailMind". Without that agreement the Mutabasir link stays at the project list.
