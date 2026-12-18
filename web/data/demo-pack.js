@@ -25,17 +25,17 @@ export const DEMO_PACK = {
     "periodEnd": "2026-08-31T23:59:59Z",
     "status": "draft"
   },
-  "summary": "Monthly report DEMO-2026-08. 3/6 KPIs are within target. 3 KPI breach(es); 1 critical and 2 high exception(s). 6 KPI(s) provisional: KPI definition set demo-v1 is DEMO ONLY and not contractually approved. This summary is deterministic and contains no LLM-generated facts.",
+  "summary": "Monthly report DEMO-2026-08. 1/6 KPIs are within target. 5 KPI breach(es); 1 critical and 4 high exception(s). 6 KPI(s) provisional: KPI definition set demo-v1 is DEMO ONLY and not contractually approved. This summary is deterministic and contains no LLM-generated facts.",
   "controlTower": {
     "reportId": "DEMO-2026-08",
     "status": "draft",
     "kpiCount": 6,
-    "withinTarget": 3,
+    "withinTarget": 1,
     "watch": 0,
-    "breach": 3,
+    "breach": 5,
     "criticalExceptions": 1,
-    "highExceptions": 2,
-    "attentionRequired": 3
+    "highExceptions": 4,
+    "attentionRequired": 5
   },
   "approvalGate": {
     "status": "draft",
@@ -130,8 +130,8 @@ export const DEMO_PACK = {
       "maxAgeHours": 168
     },
     "counts": {
-      "records": 8,
-      "verified": 8,
+      "records": 15,
+      "verified": 15,
       "provisional": 0,
       "rejected": 0
     }
@@ -140,14 +140,14 @@ export const DEMO_PACK = {
     "latestObservedAt": "2026-08-30T07:00:00Z",
     "ingestedAt": "2026-09-01T00:00:00Z",
     "ageHours": 0,
-    "records": 8
+    "records": 15
   },
   "kpis": [
     {
       "id": "availability",
       "name": "Availability",
       "unit": "%",
-      "value": 98.522,
+      "value": 97.883,
       "threshold": 99.5,
       "direction": "higher_is_better",
       "formulaVersion": "demo-v1",
@@ -215,6 +215,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ]
     },
@@ -222,11 +264,11 @@ export const DEMO_PACK = {
       "id": "failures",
       "name": "Failures",
       "unit": "count",
-      "value": 4,
+      "value": 7,
       "threshold": 4,
       "direction": "lower_is_better",
       "formulaVersion": "demo-v1",
-      "status": "within_target",
+      "status": "breach",
       "readiness": {
         "state": "PROVISIONAL",
         "reasons": [
@@ -234,8 +276,8 @@ export const DEMO_PACK = {
         ]
       },
       "decisionGrade": true,
-      "exceptionId": null,
-      "severity": null,
+      "exceptionId": "DEMO-CONTRACT:failures:2026-08-31T23:59:59Z",
+      "severity": "high",
       "evidence": [
         {
           "sourceSystem": "contract_repository",
@@ -290,6 +332,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ]
     },
@@ -297,11 +381,11 @@ export const DEMO_PACK = {
       "id": "mtbf",
       "name": "MTBF",
       "unit": "hours",
-      "value": 183.25,
+      "value": 104.04,
       "threshold": 120,
       "direction": "higher_is_better",
       "formulaVersion": "demo-v1",
-      "status": "within_target",
+      "status": "breach",
       "readiness": {
         "state": "PROVISIONAL",
         "reasons": [
@@ -309,8 +393,8 @@ export const DEMO_PACK = {
         ]
       },
       "decisionGrade": true,
-      "exceptionId": null,
-      "severity": null,
+      "exceptionId": "DEMO-CONTRACT:mtbf:2026-08-31T23:59:59Z",
+      "severity": "high",
       "evidence": [
         {
           "sourceSystem": "contract_repository",
@@ -365,6 +449,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ]
     },
@@ -372,7 +498,7 @@ export const DEMO_PACK = {
       "id": "mttr",
       "name": "MTTR",
       "unit": "hours",
-      "value": 2.75,
+      "value": 2.25,
       "threshold": 2,
       "direction": "lower_is_better",
       "formulaVersion": "demo-v1",
@@ -440,6 +566,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ]
     },
@@ -447,7 +615,7 @@ export const DEMO_PACK = {
       "id": "backlog",
       "name": "Maintenance Backlog",
       "unit": "work orders",
-      "value": 3,
+      "value": 4,
       "threshold": 5,
       "direction": "lower_is_better",
       "formulaVersion": "demo-v1",
@@ -515,6 +683,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ]
     },
@@ -590,6 +800,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ]
     }
@@ -600,7 +852,7 @@ export const DEMO_PACK = {
       "kpiId": "mttr",
       "severity": "critical",
       "title": "MTTR breach",
-      "whyItMatters": "MTTR is 2.75 hours; approved threshold is 2 hours.",
+      "whyItMatters": "MTTR is 2.25 hours; approved threshold is 2 hours.",
       "decisionRequired": "Named contract/maintenance owner to review root cause and mitigation before report approval.",
       "evidence": [
         {
@@ -656,6 +908,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "kind": "kpi"
@@ -665,7 +959,7 @@ export const DEMO_PACK = {
       "kpiId": "availability",
       "severity": "high",
       "title": "Availability breach",
-      "whyItMatters": "Availability is 98.522 %; approved threshold is 99.5 %.",
+      "whyItMatters": "Availability is 97.883 %; approved threshold is 99.5 %.",
       "decisionRequired": "Review cause, evidence and corrective action during the current reporting cycle.",
       "evidence": [
         {
@@ -721,6 +1015,262 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
+        }
+      ],
+      "kind": "kpi"
+    },
+    {
+      "id": "DEMO-CONTRACT:failures:2026-08-31T23:59:59Z",
+      "kpiId": "failures",
+      "severity": "high",
+      "title": "Failures breach",
+      "whyItMatters": "Failures is 7 count; approved threshold is 4 count.",
+      "decisionRequired": "Review cause, evidence and corrective action during the current reporting cycle.",
+      "evidence": [
+        {
+          "sourceSystem": "contract_repository",
+          "entityType": "kpi-definition-set",
+          "entityId": "DEMO-CONTRACT/demo-v1",
+          "observedAt": "2026-08-01T00:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1001",
+          "observedAt": "2026-08-03T08:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1002",
+          "observedAt": "2026-08-10T10:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1003",
+          "observedAt": "2026-08-17T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1004",
+          "observedAt": "2026-08-25T06:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1005",
+          "observedAt": "2026-08-29T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1006",
+          "observedAt": "2026-08-30T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1007",
+          "observedAt": "2026-08-12T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1008",
+          "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
+        }
+      ],
+      "kind": "kpi"
+    },
+    {
+      "id": "DEMO-CONTRACT:mtbf:2026-08-31T23:59:59Z",
+      "kpiId": "mtbf",
+      "severity": "high",
+      "title": "MTBF breach",
+      "whyItMatters": "MTBF is 104.04 hours; approved threshold is 120 hours.",
+      "decisionRequired": "Review cause, evidence and corrective action during the current reporting cycle.",
+      "evidence": [
+        {
+          "sourceSystem": "contract_repository",
+          "entityType": "kpi-definition-set",
+          "entityId": "DEMO-CONTRACT/demo-v1",
+          "observedAt": "2026-08-01T00:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1001",
+          "observedAt": "2026-08-03T08:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1002",
+          "observedAt": "2026-08-10T10:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1003",
+          "observedAt": "2026-08-17T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1004",
+          "observedAt": "2026-08-25T06:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1005",
+          "observedAt": "2026-08-29T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1006",
+          "observedAt": "2026-08-30T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1007",
+          "observedAt": "2026-08-12T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1008",
+          "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "kind": "kpi"
@@ -786,6 +1336,48 @@ export const DEMO_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "kind": "kpi"
@@ -795,22 +1387,22 @@ export const DEMO_PACK = {
     {
       "assetId": "ATC-ZC-01",
       "openWorkOrders": 1,
-      "failureWorkOrders": 1,
-      "downtimeMinutes": 120,
+      "failureWorkOrders": 3,
+      "downtimeMinutes": 255,
       "lastReportedAt": "2026-08-29T07:00:00Z"
     },
     {
       "assetId": "ATC-ZC-02",
-      "openWorkOrders": 0,
+      "openWorkOrders": 1,
       "failureWorkOrders": 2,
       "downtimeMinutes": 330,
-      "lastReportedAt": "2026-08-17T09:00:00Z"
+      "lastReportedAt": "2026-08-20T07:00:00Z"
     },
     {
       "assetId": "TRAM-APS-03",
       "openWorkOrders": 2,
-      "failureWorkOrders": 1,
-      "downtimeMinutes": 210,
+      "failureWorkOrders": 2,
+      "downtimeMinutes": 360,
       "lastReportedAt": "2026-08-30T07:00:00Z"
     }
   ],
@@ -894,6 +1486,76 @@ export const DEMO_PACK = {
       "completedAt": "2026-08-19T12:30:00Z",
       "downtimeMinutes": 0,
       "failureCode": null
+    },
+    {
+      "workOrderId": "WO-1009",
+      "assetId": "ATC-ZC-01",
+      "workType": "CM",
+      "status": "COMP",
+      "reportedAt": "2026-08-06T14:00:00Z",
+      "completedAt": "2026-08-06T15:00:00Z",
+      "downtimeMinutes": 45,
+      "failureCode": "SW"
+    },
+    {
+      "workOrderId": "WO-1010",
+      "assetId": "TRAM-APS-03",
+      "workType": "CM",
+      "status": "COMP",
+      "reportedAt": "2026-08-08T04:30:00Z",
+      "completedAt": "2026-08-08T07:30:00Z",
+      "downtimeMinutes": 150,
+      "failureCode": "POWER"
+    },
+    {
+      "workOrderId": "WO-1011",
+      "assetId": "ATC-ZC-01",
+      "workType": "PM",
+      "status": "COMP",
+      "reportedAt": "2026-08-04T07:00:00Z",
+      "completedAt": "2026-08-07T11:00:00Z",
+      "downtimeMinutes": 0,
+      "failureCode": null
+    },
+    {
+      "workOrderId": "WO-1012",
+      "assetId": "ATC-ZC-02",
+      "workType": "PM",
+      "status": "COMP",
+      "reportedAt": "2026-08-15T07:00:00Z",
+      "completedAt": "2026-08-20T11:00:00Z",
+      "downtimeMinutes": 0,
+      "failureCode": null
+    },
+    {
+      "workOrderId": "WO-1013",
+      "assetId": "TRAM-APS-03",
+      "workType": "PM",
+      "status": "COMP",
+      "reportedAt": "2026-08-11T07:00:00Z",
+      "completedAt": "2026-08-14T12:00:00Z",
+      "downtimeMinutes": 0,
+      "failureCode": null
+    },
+    {
+      "workOrderId": "WO-1014",
+      "assetId": "ATC-ZC-01",
+      "workType": "CM",
+      "status": "COMP",
+      "reportedAt": "2026-08-21T09:00:00Z",
+      "completedAt": "2026-08-21T10:40:00Z",
+      "downtimeMinutes": 90,
+      "failureCode": "COMM"
+    },
+    {
+      "workOrderId": "WO-1015",
+      "assetId": "ATC-ZC-02",
+      "workType": "PM",
+      "status": "WAPPR",
+      "reportedAt": "2026-08-20T07:00:00Z",
+      "completedAt": null,
+      "downtimeMinutes": 0,
+      "failureCode": null
     }
   ],
   "timeline": [
@@ -941,13 +1603,56 @@ export const DEMO_PACK = {
       ]
     },
     {
-      "asOf": "2026-08-10T10:00:00Z",
-      "trigger": "WO-1002",
+      "asOf": "2026-08-04T07:00:00Z",
+      "trigger": "WO-1011",
       "workOrdersSeen": 2,
       "kpis": [
         {
           "id": "availability",
-          "value": 97.788,
+          "value": 97.468,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 1,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 77,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 2,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 0,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 100,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-06T14:00:00Z",
+      "trigger": "WO-1009",
+      "workOrdersSeen": 3,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 97.948,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -959,13 +1664,142 @@ export const DEMO_PACK = {
         },
         {
           "id": "mtbf",
-          "value": 110.5,
+          "value": 65.63,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.5,
+          "value": 1.38,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 0,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 100,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-08T04:30:00Z",
+      "trigger": "WO-1010",
+      "workOrdersSeen": 4,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 96.957,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 3,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 55.75,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 1.75,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 0,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 100,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-10T10:00:00Z",
+      "trigger": "WO-1002",
+      "workOrdersSeen": 5,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 96.35,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 4,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 54.44,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 2.06,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 0,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 100,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-11T07:00:00Z",
+      "trigger": "WO-1013",
+      "workOrdersSeen": 6,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 96.66,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 4,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 59.69,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 2.06,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -986,29 +1820,72 @@ export const DEMO_PACK = {
     {
       "asOf": "2026-08-12T07:00:00Z",
       "trigger": "WO-1007",
-      "workOrdersSeen": 3,
+      "workOrdersSeen": 7,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.155,
+          "value": 96.956,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 2,
+          "value": 4,
           "status": "within_target",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 133,
-          "status": "within_target",
+          "value": 65.69,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.5,
+          "value": 2.06,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 0,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 100,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-15T07:00:00Z",
+      "trigger": "WO-1012",
+      "workOrdersSeen": 8,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 97.595,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 4,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 83.69,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 2.06,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -1029,29 +1906,29 @@ export const DEMO_PACK = {
     {
       "asOf": "2026-08-17T09:00:00Z",
       "trigger": "WO-1003",
-      "workOrdersSeen": 4,
+      "workOrdersSeen": 9,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.092,
+          "value": 97.265,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 3,
-          "status": "within_target",
+          "value": 5,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 128.5,
-          "status": "within_target",
+          "value": 76.45,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.5,
+          "value": 2.15,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -1072,29 +1949,29 @@ export const DEMO_PACK = {
     {
       "asOf": "2026-08-18T07:00:00Z",
       "trigger": "WO-1008",
-      "workOrdersSeen": 5,
+      "workOrdersSeen": 10,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.193,
+          "value": 97.41,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 3,
-          "status": "within_target",
+          "value": 5,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 135.83,
-          "status": "within_target",
+          "value": 80.85,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.5,
+          "value": 2.15,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -1113,31 +1990,31 @@ export const DEMO_PACK = {
       ]
     },
     {
-      "asOf": "2026-08-25T06:00:00Z",
-      "trigger": "WO-1004",
-      "workOrdersSeen": 6,
+      "asOf": "2026-08-20T07:00:00Z",
+      "trigger": "WO-1015",
+      "workOrdersSeen": 11,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.11,
+          "value": 97.678,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 4,
-          "status": "within_target",
+          "value": 5,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 142.75,
-          "status": "within_target",
+          "value": 90.45,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.75,
+          "value": 2.15,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -1149,38 +2026,81 @@ export const DEMO_PACK = {
         },
         {
           "id": "pm_compliance",
-          "value": 100,
-          "status": "within_target",
+          "value": 80,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         }
       ]
     },
     {
-      "asOf": "2026-08-29T07:00:00Z",
-      "trigger": "WO-1005",
-      "workOrdersSeen": 7,
+      "asOf": "2026-08-21T09:00:00Z",
+      "trigger": "WO-1014",
+      "workOrdersSeen": 12,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.38,
+          "value": 97.495,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 4,
-          "status": "within_target",
+          "value": 6,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 167,
-          "status": "within_target",
+          "value": 79.46,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.75,
+          "value": 2.04,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 1,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 80,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-25T06:00:00Z",
+      "trigger": "WO-1004",
+      "workOrdersSeen": 13,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 97.294,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 7,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 80.89,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 2.25,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
@@ -1192,7 +2112,50 @@ export const DEMO_PACK = {
         },
         {
           "id": "pm_compliance",
-          "value": 66.7,
+          "value": 80,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        }
+      ]
+    },
+    {
+      "asOf": "2026-08-29T07:00:00Z",
+      "trigger": "WO-1005",
+      "workOrdersSeen": 14,
+      "kpis": [
+        {
+          "id": "availability",
+          "value": 97.68,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "failures",
+          "value": 7,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mtbf",
+          "value": 94.75,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "mttr",
+          "value": 2.25,
+          "status": "breach",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "backlog",
+          "value": 3,
+          "status": "within_target",
+          "readiness": "PROVISIONAL"
+        },
+        {
+          "id": "pm_compliance",
+          "value": 57.1,
           "status": "breach",
           "readiness": "PROVISIONAL"
         }
@@ -1201,35 +2164,35 @@ export const DEMO_PACK = {
     {
       "asOf": "2026-08-30T07:00:00Z",
       "trigger": "WO-1006",
-      "workOrdersSeen": 8,
+      "workOrdersSeen": 15,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.435,
+          "value": 97.76,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 4,
-          "status": "within_target",
+          "value": 7,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 173,
-          "status": "within_target",
+          "value": 98.18,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.75,
+          "value": 2.25,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "backlog",
-          "value": 3,
+          "value": 4,
           "status": "within_target",
           "readiness": "PROVISIONAL"
         },
@@ -1244,35 +2207,35 @@ export const DEMO_PACK = {
     {
       "asOf": "2026-08-31T23:59:59Z",
       "trigger": "PERIOD-CLOSE",
-      "workOrdersSeen": 8,
+      "workOrdersSeen": 15,
       "kpis": [
         {
           "id": "availability",
-          "value": 98.522,
+          "value": 97.883,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "failures",
-          "value": 4,
-          "status": "within_target",
+          "value": 7,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mtbf",
-          "value": 183.25,
-          "status": "within_target",
+          "value": 104.04,
+          "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "mttr",
-          "value": 2.75,
+          "value": 2.25,
           "status": "breach",
           "readiness": "PROVISIONAL"
         },
         {
           "id": "backlog",
-          "value": 3,
+          "value": 4,
           "status": "within_target",
           "readiness": "PROVISIONAL"
         },

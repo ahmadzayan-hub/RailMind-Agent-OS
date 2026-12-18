@@ -69,7 +69,7 @@ function evaluateObligation(obligation: ContractObligation, tower: ControlTowerD
   const statuses: ObligationStatus[] = kpis.map((k) => (k.status === 'unavailable' ? 'unavailable' : !k.decisionGrade || k.readiness === 'BLOCKED' ? 'not_decision_grade' : k.status === 'breach' ? 'breached' : 'met'));
   const status = statuses.reduce<ObligationStatus>((acc, s) => (RANK[s] > RANK[acc] ? s : acc), 'met');
   const reason = status === 'met' ? `All ${kpis.length} bound KPI(s) within their approved threshold on decision-grade data.`
-    : status === 'breached' ? `Breach on ${kpis.filter((k) => k.status === 'breach').map((k) => k.kpiId).join(', ')} (decision-grade).`
+    : status === 'breached' ? `Breach on ${kpis.filter((k) => k.status === 'breach' && k.decisionGrade && k.readiness !== 'BLOCKED').map((k) => k.kpiId).join(', ')} (decision-grade).${kpis.some((k) => !k.decisionGrade || k.readiness === 'BLOCKED') ? ` KPI(s) ${kpis.filter((k) => !k.decisionGrade || k.readiness === 'BLOCKED').map((k) => k.kpiId).join(', ')} not judged: not decision-grade.` : ''}`
     : status === 'not_decision_grade' ? `KPI(s) ${kpis.filter((k) => !k.decisionGrade).map((k) => k.kpiId).join(', ')} are not decision-grade; no contractual finding.`
     : `KPI(s) ${kpis.filter((k) => k.status === 'unavailable').map((k) => k.kpiId).join(', ')} are not in the governed set.`;
   return { ...obligation, status, kpis: kpis.map(({ evidence: _e, ...rest }) => rest), evidence: kpis.flatMap((k) => k.evidence), reason };

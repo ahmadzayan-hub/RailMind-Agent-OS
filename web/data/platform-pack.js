@@ -245,7 +245,7 @@ export const PLATFORM_PACK = {
                         "ar": "الإتاحية"
                       },
                       "figure": {
-                        "value": 98.522,
+                        "value": 97.883,
                         "unit": "%"
                       },
                       "children": [
@@ -336,6 +336,83 @@ export const PLATFORM_PACK = {
                           "resolved": true,
                           "kind": "source_record",
                           "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1009",
+                            "observedAt": "2026-08-06T14:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1010",
+                            "observedAt": "2026-08-08T04:30:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1011",
+                            "observedAt": "2026-08-04T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1012",
+                            "observedAt": "2026-08-15T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1013",
+                            "observedAt": "2026-08-11T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1014",
+                            "observedAt": "2026-08-21T09:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1015",
+                            "observedAt": "2026-08-20T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
                         }
                       ]
                     }
@@ -374,7 +451,7 @@ export const PLATFORM_PACK = {
               "ar": "الإتاحية"
             },
             "figure": {
-              "value": 98.522,
+              "value": 97.883,
               "unit": "%"
             },
             "sources": [
@@ -425,6 +502,48 @@ export const PLATFORM_PACK = {
                 "entityType": "work-order",
                 "entityId": "WO-1008",
                 "observedAt": "2026-08-18T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1009",
+                "observedAt": "2026-08-06T14:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1010",
+                "observedAt": "2026-08-08T04:30:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1011",
+                "observedAt": "2026-08-04T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1012",
+                "observedAt": "2026-08-15T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1013",
+                "observedAt": "2026-08-11T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1014",
+                "observedAt": "2026-08-21T09:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1015",
+                "observedAt": "2026-08-20T07:00:00Z"
               }
             ],
             "opensSource": true
@@ -641,7 +760,7 @@ export const PLATFORM_PACK = {
                         "ar": "الإتاحية"
                       },
                       "figure": {
-                        "value": 98.522,
+                        "value": 97.883,
                         "unit": "%"
                       },
                       "children": [
@@ -732,6 +851,83 @@ export const PLATFORM_PACK = {
                           "resolved": true,
                           "kind": "source_record",
                           "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1009",
+                            "observedAt": "2026-08-06T14:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1010",
+                            "observedAt": "2026-08-08T04:30:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1011",
+                            "observedAt": "2026-08-04T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1012",
+                            "observedAt": "2026-08-15T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1013",
+                            "observedAt": "2026-08-11T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1014",
+                            "observedAt": "2026-08-21T09:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1015",
+                            "observedAt": "2026-08-20T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
                         }
                       ]
                     }
@@ -770,7 +966,7 @@ export const PLATFORM_PACK = {
               "ar": "الإتاحية"
             },
             "figure": {
-              "value": 98.522,
+              "value": 97.883,
               "unit": "%"
             },
             "sources": [
@@ -821,6 +1017,48 @@ export const PLATFORM_PACK = {
                 "entityType": "work-order",
                 "entityId": "WO-1008",
                 "observedAt": "2026-08-18T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1009",
+                "observedAt": "2026-08-06T14:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1010",
+                "observedAt": "2026-08-08T04:30:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1011",
+                "observedAt": "2026-08-04T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1012",
+                "observedAt": "2026-08-15T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1013",
+                "observedAt": "2026-08-11T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1014",
+                "observedAt": "2026-08-21T09:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1015",
+                "observedAt": "2026-08-20T07:00:00Z"
               }
             ],
             "opensSource": true
@@ -1047,7 +1285,7 @@ export const PLATFORM_PACK = {
                         "ar": "الإتاحية"
                       },
                       "figure": {
-                        "value": 98.522,
+                        "value": 97.883,
                         "unit": "%"
                       },
                       "children": [
@@ -1138,6 +1376,83 @@ export const PLATFORM_PACK = {
                           "resolved": true,
                           "kind": "source_record",
                           "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1009",
+                            "observedAt": "2026-08-06T14:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1010",
+                            "observedAt": "2026-08-08T04:30:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1011",
+                            "observedAt": "2026-08-04T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1012",
+                            "observedAt": "2026-08-15T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1013",
+                            "observedAt": "2026-08-11T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1014",
+                            "observedAt": "2026-08-21T09:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
+                        },
+                        {
+                          "ref": {
+                            "sourceSystem": "maximo",
+                            "entityType": "work-order",
+                            "entityId": "WO-1015",
+                            "observedAt": "2026-08-20T07:00:00Z"
+                          },
+                          "resolved": true,
+                          "kind": "source_record",
+                          "children": []
                         }
                       ]
                     },
@@ -1187,7 +1502,7 @@ export const PLATFORM_PACK = {
               "ar": "الإتاحية"
             },
             "figure": {
-              "value": 98.522,
+              "value": 97.883,
               "unit": "%"
             },
             "sources": [
@@ -1238,6 +1553,48 @@ export const PLATFORM_PACK = {
                 "entityType": "work-order",
                 "entityId": "WO-1008",
                 "observedAt": "2026-08-18T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1009",
+                "observedAt": "2026-08-06T14:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1010",
+                "observedAt": "2026-08-08T04:30:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1011",
+                "observedAt": "2026-08-04T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1012",
+                "observedAt": "2026-08-15T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1013",
+                "observedAt": "2026-08-11T07:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1014",
+                "observedAt": "2026-08-21T09:00:00Z"
+              },
+              {
+                "sourceSystem": "maximo",
+                "entityType": "work-order",
+                "entityId": "WO-1015",
+                "observedAt": "2026-08-20T07:00:00Z"
               }
             ],
             "opensSource": true

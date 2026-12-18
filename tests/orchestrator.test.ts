@@ -73,9 +73,9 @@ test('maintenance KPI run computes the same numbers as the engine, with evidence
   assert.equal(record.agentId, 'maintenance-kpi');
   assert.equal(record.releaseReady, true);
   const value = record.output?.value as { kpis: { id: string; value: number; status: string }[]; workOrderCount: number };
-  assert.equal(value.workOrderCount, 8);
-  assert.deepEqual(value.kpis.map((k) => [k.id, k.value, k.status]), [['availability', 98.522, 'breach'], ['failures', 4, 'within_target'], ['mtbf', 183.25, 'within_target'], ['mttr', 2.75, 'breach'], ['backlog', 3, 'within_target'], ['pm_compliance', 50, 'breach']]);
-  assert.equal(record.output?.evidence.length, 9);
+  assert.equal(value.workOrderCount, 15);
+  assert.deepEqual(value.kpis.map((k) => [k.id, k.value, k.status]), [['availability', 97.883, 'breach'], ['failures', 7, 'breach'], ['mtbf', 104.04, 'breach'], ['mttr', 2.25, 'breach'], ['backlog', 4, 'within_target'], ['pm_compliance', 50, 'breach']]);
+  assert.equal(record.output?.evidence.length, 16);
   assert.deepEqual(record.toolCalls.map((c) => c.toolId), ['contract.read', 'maximo.read', 'maximo.read', 'maximo.read']);
   const trail = await auditLog.bySubject('run', record.runId);
   assert.deepEqual(trail.map((e) => e.action), ['agent.run_started', 'tool.called', 'tool.called', 'tool.called', 'tool.called', 'agent.run_completed']);
@@ -128,7 +128,7 @@ test('contractual report run is grounded but not release-ready until approved; d
   assert.equal(record.modelUsed, false);
   const value = record.output?.value as { narrativeSource: string; report: { exceptions: unknown[] } };
   assert.equal(value.narrativeSource, 'deterministic');
-  assert.equal(value.report.exceptions.length, 3);
+  assert.equal(value.report.exceptions.length, 5);
 });
 
 test('model is granted only when policy allows: confidential data and a remote endpoint are blocked', async () => {
@@ -154,8 +154,8 @@ test('executive briefing consumes decision memory produced by a governed excepti
   await rt.run(task({ taskId: 'T-2', capability: 'exception-analysis' }));
   const briefing = await rt.run(task({ taskId: 'T-3', capability: 'executive-briefing', actionMode: 'draft' }));
   const value = briefing.output?.value as { headline: string; decisions: { severity: string; owner: string }[] };
-  assert.equal(value.headline, '3 decision(s) required; 1 critical.');
-  assert.deepEqual(value.decisions.map((d) => [d.severity, d.owner]), [['critical', 'contract-owner'], ['high', 'maintenance-manager'], ['high', 'maintenance-manager']]);
+  assert.equal(value.headline, '5 decision(s) required; 1 critical.');
+  assert.deepEqual(value.decisions.map((d) => [d.severity, d.owner]), [['critical', 'contract-owner'], ['high', 'maintenance-manager'], ['high', 'maintenance-manager'], ['high', 'maintenance-manager'], ['high', 'maintenance-manager']]);
   assert.deepEqual(briefing.toolCalls.map((c) => c.toolId), ['contract.read', 'memory.read']);
   assert.equal(briefing.approvalRequired, true);
 });
@@ -342,7 +342,7 @@ test('a declared sequence runs each step as a governed run and links the recomme
   assert.equal(sequence.runs.length, 4);
   assert.ok(sequence.runs.every((r) => r.status === 'completed' && r.sequenceId === sequence.sequenceId && typeof r.ledgerId === 'string'));
   const briefing = sequence.runs[3]!;
-  assert.equal((briefing.output?.value as { headline: string }).headline, '3 decision(s) required; 1 critical.');
+  assert.equal((briefing.output?.value as { headline: string }).headline, '5 decision(s) required; 1 critical.');
   const trace = await ledger.trace(briefing.ledgerId!);
   assert.deepEqual(trace?.lineage.map((r) => r.ledgerId), sequence.runs.slice(0, 3).map((r) => r.ledgerId));
   assert.ok((await ledger.get(briefing.ledgerId!))?.follows === sequence.runs[2]!.ledgerId);

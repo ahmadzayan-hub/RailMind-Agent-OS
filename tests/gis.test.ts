@@ -29,7 +29,7 @@ test('GIS view joins statuses from Control Tower facts with fixed rules and cite
   assert.equal(view.provenance.reportId, tower.report.reportId);
   assert.equal(view.counts.assets, tower.assets.length);
   assert.equal(view.counts.criticalExceptions, tower.exceptions.filter((x) => x.severity === 'critical').length);
-  assert.equal(view.counts.openWorkOrders, 3);
+  assert.equal(view.counts.openWorkOrders, 4);
   // WO-1004 is an open corrective order on TRAM-APS-03: the order, the asset and its station are critical.
   assert.equal(node('wo-1004').status, 'critical');
   assert.equal(node('asset-tram-aps-03').status, 'critical');

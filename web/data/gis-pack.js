@@ -80,6 +80,24 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1005",
           "observedAt": "2026-08-29T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
         }
       ],
       "exceptionId": null
@@ -110,7 +128,7 @@ export const GIS_PACK = {
         },
         {
           "key": "openWorkOrders",
-          "value": 0
+          "value": 1
         }
       ],
       "evidence": [
@@ -131,6 +149,18 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1007",
           "observedAt": "2026-08-12T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "exceptionId": null
@@ -182,6 +212,18 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
         }
       ],
       "exceptionId": null
@@ -243,11 +285,11 @@ export const GIS_PACK = {
         },
         {
           "key": "failureWorkOrders",
-          "value": 1
+          "value": 3
         },
         {
           "key": "downtimeMinutes",
-          "value": 120
+          "value": 255
         }
       ],
       "evidence": [
@@ -262,6 +304,24 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1005",
           "observedAt": "2026-08-29T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
         }
       ],
       "exceptionId": "DEMO-CONTRACT:mttr:2026-08-31T23:59:59Z"
@@ -292,7 +352,7 @@ export const GIS_PACK = {
         },
         {
           "key": "openWorkOrders",
-          "value": 0
+          "value": 1
         },
         {
           "key": "failureWorkOrders",
@@ -321,6 +381,18 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1007",
           "observedAt": "2026-08-12T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "exceptionId": "DEMO-CONTRACT:mttr:2026-08-31T23:59:59Z"
@@ -355,11 +427,11 @@ export const GIS_PACK = {
         },
         {
           "key": "failureWorkOrders",
-          "value": 1
+          "value": 2
         },
         {
           "key": "downtimeMinutes",
-          "value": 210
+          "value": 360
         }
       ],
       "evidence": [
@@ -380,6 +452,18 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
         }
       ],
       "exceptionId": "DEMO-CONTRACT:mttr:2026-08-31T23:59:59Z"
@@ -472,6 +556,48 @@ export const GIS_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "exceptionId": "DEMO-CONTRACT:mttr:2026-08-31T23:59:59Z"
@@ -684,7 +810,7 @@ export const GIS_PACK = {
   "counts": {
     "assets": 3,
     "criticalExceptions": 1,
-    "openWorkOrders": 3,
+    "openWorkOrders": 4,
     "byStatus": {
       "stable": 4,
       "watch": 6,

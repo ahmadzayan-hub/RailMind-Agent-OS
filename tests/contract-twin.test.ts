@@ -30,18 +30,23 @@ test('twin evaluation judges KPI obligations on decision-grade facts only and le
   const mttr = tower.kpis.find((k) => k.id === 'mttr')!;
   assert.equal(mttr.status, 'breach');
   assert.equal(byId('OBL-RELIAB').status, 'breached');
-  assert.match(byId('OBL-RELIAB').reason, /Breach on mttr/);
+  assert.match(byId('OBL-RELIAB').reason, /Breach on mtbf, mttr/);
   assert.deepEqual(byId('OBL-RELIAB').kpis.map((k) => k.kpiId), ['mtbf', 'mttr']);
   assert.ok(byId('OBL-RELIAB').evidence.length > 0);
-  assert.equal(byId('OBL-BACKLOG').status, 'met');
+  assert.equal(byId('OBL-BACKLOG').status, 'breached', 'failure count is above the demo threshold in the enriched August data');
+  assert.match(byId('OBL-BACKLOG').reason, /Breach on failures/);
   assert.equal(byId('OBL-EVIDENCE').status, 'not_evaluated');
   assert.equal(byId('OBL-FUTURE').status, 'not_effective');
-  assert.equal(view.counts.breached, 3);
-  assert.equal(view.counts.met, 1);
+  assert.equal(view.counts.breached, 4);
+  assert.equal(view.counts.met, 0);
   // A KPI that is not decision-grade never produces a contractual finding, even when its value breaches.
   const blocked = { ...tower, kpis: tower.kpis.map((k) => (k.id === 'mttr' ? { ...k, decisionGrade: false, readiness: { state: 'BLOCKED' as const, reasons: ['missing timestamps'] } } : k)) };
   const gated = evaluateContractTwin(DEMO_CONTRACT_TWIN, blocked, '2026-09-05T00:00:00Z');
-  assert.equal(gated.obligations.find((o) => o.obligationId === 'OBL-RELIAB')?.status, 'not_decision_grade');
+  // The blocked MTTR is never cited as a finding. A breach on the decision-grade MTBF in the same obligation still stands.
+  const reliab = gated.obligations.find((o) => o.obligationId === 'OBL-RELIAB');
+  assert.equal(reliab?.status, 'breached');
+  assert.equal(reliab?.reason, 'Breach on mtbf (decision-grade). KPI(s) mttr not judged: not decision-grade.');
+  assert.equal(reliab?.kpis.find((k) => k.kpiId === 'mttr')?.decisionGrade, false);
   // An obligation binding an unknown KPI is unavailable rather than met.
   const unknown = evaluateContractTwin({ ...DEMO_CONTRACT_TWIN, obligations: [{ ...DEMO_CONTRACT_TWIN.obligations[0]!, kpiIds: ['punctuality'] }] }, tower);
   assert.equal(unknown.obligations[0]?.status, 'unavailable');

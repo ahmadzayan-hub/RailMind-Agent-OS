@@ -129,7 +129,7 @@ test('production mode composes live adapters only, serves the configured scope a
     assert.equal(dto.provenance.formulaVersion, 'c17-v2');
     assert.equal(dto.readiness.state, 'PROVISIONAL', 'approved definitions with an open failure order are provisional, not blocked');
     assert.ok(!dto.readiness.issues.some((i) => i.code === 'demo_kpi_definition'));
-    assert.equal(dto.kpis.find((k) => k.id === 'mttr')?.value, 2.75);
+    assert.equal(dto.kpis.find((k) => k.id === 'mttr')?.value, 2.25);
     assert.ok(dto.kpis.every((k) => k.evidence.every((e) => e.sourceSystem === 'maximo' || e.sourceSystem === 'contract_repository')));
     const profiles = await app.providers.condition.listProfiles(['ATC-ZC-02']);
     assert.equal(profiles[0]?.provenance.sourceSystem, 'condition_monitoring');

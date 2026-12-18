@@ -23,6 +23,13 @@ export const DEMO_WORK_ORDERS: readonly MaximoWorkOrderRecord[] = [
   { workOrderId: 'WO-1006', assetId: 'TRAM-APS-03', workType: 'PM', status: 'WAPPR', reportedAt: '2026-08-30T07:00:00Z', downtimeMinutes: 0 },
   { workOrderId: 'WO-1007', assetId: 'ATC-ZC-02', workType: 'PM', status: 'COMP', reportedAt: '2026-08-12T07:00:00Z', targetStartAt: '2026-08-14T00:00:00Z', actualStartAt: '2026-08-13T08:00:00Z', completedAt: '2026-08-13T11:00:00Z', downtimeMinutes: 0 },
   { workOrderId: 'WO-1008', assetId: 'TRAM-APS-03', workType: 'PM', status: 'COMP', reportedAt: '2026-08-18T07:00:00Z', targetStartAt: '2026-08-20T00:00:00Z', actualStartAt: '2026-08-19T08:00:00Z', completedAt: '2026-08-19T12:30:00Z', downtimeMinutes: 0 },
+  { workOrderId: 'WO-1009', assetId: 'ATC-ZC-01', workType: 'CM', status: 'COMP', reportedAt: '2026-08-06T14:00:00Z', actualStartAt: '2026-08-06T14:15:00Z', completedAt: '2026-08-06T15:00:00Z', downtimeMinutes: 45, failureCode: 'SW' },
+  { workOrderId: 'WO-1010', assetId: 'TRAM-APS-03', workType: 'CM', status: 'COMP', reportedAt: '2026-08-08T04:30:00Z', actualStartAt: '2026-08-08T05:00:00Z', completedAt: '2026-08-08T07:30:00Z', downtimeMinutes: 150, failureCode: 'POWER' },
+  { workOrderId: 'WO-1011', assetId: 'ATC-ZC-01', workType: 'PM', status: 'COMP', reportedAt: '2026-08-04T07:00:00Z', targetStartAt: '2026-08-08T00:00:00Z', actualStartAt: '2026-08-07T09:00:00Z', completedAt: '2026-08-07T11:00:00Z', downtimeMinutes: 0 },
+  { workOrderId: 'WO-1012', assetId: 'ATC-ZC-02', workType: 'PM', status: 'COMP', reportedAt: '2026-08-15T07:00:00Z', targetStartAt: '2026-08-19T00:00:00Z', actualStartAt: '2026-08-20T08:00:00Z', completedAt: '2026-08-20T11:00:00Z', downtimeMinutes: 0 },
+  { workOrderId: 'WO-1013', assetId: 'TRAM-APS-03', workType: 'PM', status: 'COMP', reportedAt: '2026-08-11T07:00:00Z', targetStartAt: '2026-08-15T00:00:00Z', actualStartAt: '2026-08-14T08:00:00Z', completedAt: '2026-08-14T12:00:00Z', downtimeMinutes: 0 },
+  { workOrderId: 'WO-1014', assetId: 'ATC-ZC-01', workType: 'CM', status: 'COMP', reportedAt: '2026-08-21T09:00:00Z', actualStartAt: '2026-08-21T09:10:00Z', completedAt: '2026-08-21T10:40:00Z', downtimeMinutes: 90, failureCode: 'COMM' },
+  { workOrderId: 'WO-1015', assetId: 'ATC-ZC-02', workType: 'PM', status: 'WAPPR', reportedAt: '2026-08-20T07:00:00Z', targetStartAt: '2026-08-28T00:00:00Z', downtimeMinutes: 0 },
 ];
 
 const evidence: readonly EvidenceRef[] = DEMO_WORK_ORDERS.map((wo) => ({

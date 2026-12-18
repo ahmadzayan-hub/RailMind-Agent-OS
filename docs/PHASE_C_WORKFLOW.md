@@ -9,7 +9,7 @@ One contractor submission travels across all four domains, and a reviewer can op
 | Step | Domain | Event | What happens |
 |---|---|---|---|
 | 1 | Mutabasir | `evidence.minted` | The contractor's monthly report states availability of 99.6%. An `EvidenceObject` (page 4, section 2.1) records the exact text. |
-| 2 | RailMind | `kpi.observed` | RailMind publishes the availability it computed from 8 Maximo work orders: 98.522% against a threshold of 99.5% (breach). |
+| 2 | RailMind | `kpi.observed` | RailMind publishes the availability it computed from 15 Maximo work orders: 97.883% against a threshold of 99.5% (breach). |
 | 3 | VERTEX | `finding.recorded` | VERTEX records a finding that the reported figure contradicts the platform KPI. It cites both; it does not recompute the KPI. |
 | 4 | VERTEX | `approval.recorded` | A named contract reviewer approves the finding, bound to its evidence version. |
 | 5 | RailMind | `exception.raised` | RailMind raises the exception and writes a ledger recommendation. |

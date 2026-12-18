@@ -43,7 +43,7 @@ export const CONTRACT_TWIN_PACK = {
       "kpis": [
         {
           "kpiId": "availability",
-          "value": 98.522,
+          "value": 97.883,
           "status": "breach",
           "readiness": "PROVISIONAL",
           "decisionGrade": true
@@ -103,6 +103,48 @@ export const CONTRACT_TWIN_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "reason": "Breach on availability (decision-grade)."
@@ -127,14 +169,14 @@ export const CONTRACT_TWIN_PACK = {
       "kpis": [
         {
           "kpiId": "mtbf",
-          "value": 183.25,
-          "status": "within_target",
+          "value": 104.04,
+          "status": "breach",
           "readiness": "PROVISIONAL",
           "decisionGrade": true
         },
         {
           "kpiId": "mttr",
-          "value": 2.75,
+          "value": 2.25,
           "status": "breach",
           "readiness": "PROVISIONAL",
           "decisionGrade": true
@@ -196,6 +238,48 @@ export const CONTRACT_TWIN_PACK = {
           "observedAt": "2026-08-18T07:00:00Z"
         },
         {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
+        },
+        {
           "sourceSystem": "contract_repository",
           "entityType": "kpi-definition-set",
           "entityId": "DEMO-CONTRACT/demo-v1",
@@ -248,9 +332,51 @@ export const CONTRACT_TWIN_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
-      "reason": "Breach on mttr (decision-grade)."
+      "reason": "Breach on mtbf, mttr (decision-grade)."
     },
     {
       "obligationId": "OBL-PM",
@@ -330,6 +456,48 @@ export const CONTRACT_TWIN_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
       "reason": "Breach on pm_compliance (decision-grade)."
@@ -350,19 +518,19 @@ export const CONTRACT_TWIN_PACK = {
         "Corrective work orders in the period"
       ],
       "effectiveFrom": "2026-01-01T00:00:00Z",
-      "status": "met",
+      "status": "breached",
       "kpis": [
         {
           "kpiId": "backlog",
-          "value": 3,
+          "value": 4,
           "status": "within_target",
           "readiness": "PROVISIONAL",
           "decisionGrade": true
         },
         {
           "kpiId": "failures",
-          "value": 4,
-          "status": "within_target",
+          "value": 7,
+          "status": "breach",
           "readiness": "PROVISIONAL",
           "decisionGrade": true
         }
@@ -423,6 +591,48 @@ export const CONTRACT_TWIN_PACK = {
           "observedAt": "2026-08-18T07:00:00Z"
         },
         {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
+        },
+        {
           "sourceSystem": "contract_repository",
           "entityType": "kpi-definition-set",
           "entityId": "DEMO-CONTRACT/demo-v1",
@@ -475,9 +685,51 @@ export const CONTRACT_TWIN_PACK = {
           "entityType": "work-order",
           "entityId": "WO-1008",
           "observedAt": "2026-08-18T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1009",
+          "observedAt": "2026-08-06T14:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1010",
+          "observedAt": "2026-08-08T04:30:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1011",
+          "observedAt": "2026-08-04T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1012",
+          "observedAt": "2026-08-15T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1013",
+          "observedAt": "2026-08-11T07:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1014",
+          "observedAt": "2026-08-21T09:00:00Z"
+        },
+        {
+          "sourceSystem": "maximo",
+          "entityType": "work-order",
+          "entityId": "WO-1015",
+          "observedAt": "2026-08-20T07:00:00Z"
         }
       ],
-      "reason": "All 2 bound KPI(s) within their approved threshold on decision-grade data."
+      "reason": "Breach on failures (decision-grade)."
     },
     {
       "obligationId": "OBL-EVIDENCE",
@@ -573,8 +825,8 @@ export const CONTRACT_TWIN_PACK = {
   ],
   "counts": {
     "obligations": 7,
-    "met": 1,
-    "breached": 3,
+    "met": 0,
+    "breached": 4,
     "notDecisionGrade": 0,
     "notEvaluated": 3,
     "dutiesOverdue": 0
