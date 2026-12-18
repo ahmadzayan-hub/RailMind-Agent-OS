@@ -206,6 +206,16 @@ paths:
       responses:
         '200': { description: Trace }
         '404': { description: Unknown record }
+  /api/platform/workflow-demo:
+    get:
+      summary: Synthetic cross-domain workflow (ADR-004 Phase C) with the decision trace to every source. Demo mode only.
+      parameters:
+        - { in: query, name: vertexApproval, schema: { type: string, enum: [approved, conditional, pending, rejected] } }
+        - { in: query, name: changeEvidence, schema: { type: boolean } }
+      responses:
+        '200': { description: Workflow steps, ids and decision trace }
+        '400': { description: Invalid vertexApproval }
+        '503': { description: Not available in this deployment (production) }
   /api/report/transition:
     post:
       summary: Execute a report state-machine transition (actor taken from the token)

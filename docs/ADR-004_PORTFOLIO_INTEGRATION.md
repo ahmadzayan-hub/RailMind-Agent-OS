@@ -99,6 +99,8 @@ One authority per figure. A domain that is not the authority may display the fig
 | D. Shell | RailMind shell links to each domain by deep link with evidence and entity ids; shared bilingual navigation | One entry point; Arabic RTL first |
 | E. Pilot | Parallel run on approved real inputs inside the owner environment | Measured against the P0 pilot plan; no public repository holds real data |
 
+Phase C progress (2026-12-17): the synthetic workflow runs inside RailMind with domain adapters that mirror each repository's native shapes. See [PHASE_C_WORKFLOW.md](./PHASE_C_WORKFLOW.md). The domain repositories do not publish events yet.
+
 Phase C comes before Phase D on purpose. A shell without a working cross-domain workflow is a menu, not a platform.
 
 ## 8. Consequences

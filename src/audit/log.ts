@@ -38,13 +38,15 @@ export type AuditAction =
   | 'disagreement.position_recorded'
   | 'disagreement.resolved'
   | 'disagreement.escalated'
-  | 'disagreement.transition_refused';
+  | 'disagreement.transition_refused'
+  | 'platform.event_accepted'
+  | 'platform.event_rejected';
 
 export interface AuditEventInput {
   action: AuditAction;
   actorId: string;
   actorRole?: string;
-  subjectType: 'report' | 'task' | 'proposal' | 'run' | 'principal' | 'sequence' | 'comment' | 'disagreement';
+  subjectType: 'report' | 'task' | 'proposal' | 'run' | 'principal' | 'sequence' | 'comment' | 'disagreement' | 'platform_event';
   subjectId: string;
   at: string;
   fromState?: string;

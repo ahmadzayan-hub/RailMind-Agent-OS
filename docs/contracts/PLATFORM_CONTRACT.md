@@ -66,7 +66,7 @@ interface EvidenceRef {
 }
 ```
 
-Proposed additions to `SourceSystem` (code change not made by this document): `'mutabasir'`, `'vertex'`, `'execflow'`.
+Additions to `SourceSystem`: `'mutabasir'`, `'vertex'`, `'execflow'` (implemented in RailMind `src/agent-os/contracts.ts` for Phase C).
 
 | Evidence kind | `sourceSystem` | `entityType` | `entityId` |
 |---|---|---|---|

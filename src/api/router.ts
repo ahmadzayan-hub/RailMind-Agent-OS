@@ -1,4 +1,6 @@
 import { AGENT_CATALOG } from '../agent-os/catalog.ts';
+import type { PlatformWorkflowOptions, PlatformWorkflowResult } from '../platform/demo-workflow.ts';
+import type { VertexApprovalStatus } from '../platform/contract.ts';
 import type { ActionMode, AgentTask, DataClassification, HumanApproval, RiskClass } from '../agent-os/contracts.ts';
 import type { EvidenceRef } from '../agent-os/contracts.ts';
 import { createExecutionPlan } from '../agent-os/kernel.ts';
@@ -67,6 +69,8 @@ export interface ApiDependencies {
   reviewStore?: ReviewStore;
   /** Private knowledge store; retrieval is gated by the deployment classification. */
   knowledge?: KnowledgeReadPort;
+  /** Synthetic cross-domain workflow (ADR-004 Phase C). Absent in production. */
+  platformDemo?: (options: PlatformWorkflowOptions) => Promise<PlatformWorkflowResult>;
 }
 
 /** Structural subset of Node's IncomingMessage/ServerResponse so src/ stays runtime-neutral. */
@@ -563,6 +567,14 @@ export function createApiHandler(deps: ApiDependencies): ApiHandler {
       const horizon = query.get('horizon') ?? `${asOf.slice(0, 4)}-12-31`;
       if (Number.isNaN(Date.parse(asOf)) || Number.isNaN(Date.parse(horizon))) throw new HttpError(400, 'asOf and horizon must be ISO dates.');
       return { status: 200, body: await deps.portfolio.build(asOf, horizon) };
+    }
+    if (method === 'GET' && path === '/api/platform/workflow-demo') {
+      await require(principal, 'ledger.read', 'platform-workflow', contractScope());
+      if (!deps.platformDemo) throw new HttpError(503, 'The synthetic platform workflow is not available in this deployment.');
+      const approval = query.get('vertexApproval') ?? 'approved';
+      if (!['approved', 'conditional', 'pending', 'rejected'].includes(approval)) throw new HttpError(400, 'vertexApproval must be approved, conditional, pending or rejected.');
+      const changeEvidenceAfterApproval = query.get('changeEvidence') === 'true';
+      return { status: 200, body: await deps.platformDemo({ vertexApproval: approval as VertexApprovalStatus, changeEvidenceAfterApproval }) };
     }
     if (method === 'GET' && path === '/api/ledger') {
       await require(principal, 'ledger.read', 'ledger', contractScope());

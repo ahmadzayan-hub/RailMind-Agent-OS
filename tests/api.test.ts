@@ -518,3 +518,39 @@ test('API knowledge retrieval lists and searches within the deployment classific
     assert.equal((await fetch(`${base}/api/knowledge`)).status, 401);
   } finally { await new Promise<void>((resolve) => server.close(() => resolve())); await app.close(); }
 });
+
+test('API serves the synthetic platform workflow read-only and fails closed without it', async () => {
+  const { composeApplication } = await import('../src/app/compose.ts');
+  const { loadConfig } = await import('../src/config.ts');
+  const app = await composeApplication(loadConfig({}), { now: () => '2026-09-09T12:00:00Z' });
+  const handler = createApiHandler(app.api);
+  const server = createServer(async (req, res) => { if (await handler(req, res)) return; res.writeHead(404); res.end(); });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const get = async (path: string, token: string | null = 'demo-viewer') => {
+    const response = await fetch(`${base}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    return { status: response.status, json: await response.json() as Record<string, any> };
+  };
+  try {
+    const ledgerBefore = (await app.api.ledger?.all())?.length ?? 0;
+    const ok = await get('/api/platform/workflow-demo');
+    assert.equal(ok.status, 200);
+    assert.equal(ok.json.synthetic, true);
+    assert.equal(ok.json.trace.decisionGrade, true);
+    assert.equal(ok.json.trace.figures.length, 2);
+    const conditional = await get('/api/platform/workflow-demo?vertexApproval=conditional');
+    assert.equal(conditional.json.trace.decisionGrade, false);
+    assert.equal((await get('/api/platform/workflow-demo?vertexApproval=maybe')).status, 400);
+    assert.equal((await get('/api/platform/workflow-demo', null)).status, 401);
+    assert.equal((await app.api.ledger?.all())?.length ?? 0, ledgerBefore, 'the demo never writes to the deployment ledger');
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+
+  const { call, close } = await startApi();
+  try {
+    assert.equal((await call('GET', '/api/platform/workflow-demo')).status, 503);
+  } finally {
+    await close();
+  }
+});

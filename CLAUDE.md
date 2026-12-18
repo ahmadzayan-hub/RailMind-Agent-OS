@@ -48,6 +48,7 @@ src/
   review/          comment sheet and disagreement state machine (pure transitions with audit events), review store
   knowledge/       private knowledge documents with classification, deterministic lexical retrieval, in-memory store, demo corpus
   gis/             bounded GIS domain: schematic contracts + read port, demo schematic, service joining nodes with Control Tower facts
+  platform/        Platform Contract v0.2 (ADR-004): contract types and mappings, hub (event intake, evidence index, exception from finding, ledger link, decision trace), adapters from VERTEX/Mutabasir/ExecFlow shapes, synthetic Phase C workflow
   data/canonical.ts  canonical decision projections (asset, work order, invoice, contract, snapshot)
   kpi/             engine, governed path (gate + engine), authority registry (versioned governed definitions), demo definitions (demo_only)
   exceptions/      exception severity from KPI observations (breach + prior breaches -> critical)
@@ -68,7 +69,7 @@ index.html         application shell
 server.mjs         host: loads config, composes the application, serves static files + API with structured logs and graceful shutdown
 Dockerfile, infra/docker-compose.yml, .env.example, .github/workflows/ci.yml   runtime and CI infrastructure
 infra/sql/         schema for RailMind-owned tables (audit rows append-only by trigger)
-tests/             node:test suites (158 tests; the live PostgreSQL test is skipped unless DATABASE_URL is set)
+tests/             node:test suites (167 tests; the live PostgreSQL test is skipped unless DATABASE_URL is set)
 scripts/           build-web-data.mjs, check-web-data.mjs, check-portfolio.mjs, package-smoke.mjs
 docs/              product authority, architecture, data contract, pilot plan, status, reviews, deployment; ADR-004 portfolio integration; contracts/PLATFORM_CONTRACT.md (cross-domain contract)
 infra/             optional PostgreSQL + pgvector compose file

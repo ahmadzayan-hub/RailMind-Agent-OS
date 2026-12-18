@@ -65,3 +65,4 @@ export * from './knowledge/contracts.ts';
 export * from './knowledge/demo-documents.ts';
 export * from './contract-twin/service.ts';
 export * from './web/contract-twin-pack.ts';
+export * from './platform/index.ts';

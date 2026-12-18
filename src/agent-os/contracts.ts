@@ -27,7 +27,11 @@ export type SourceSystem =
   | 'condition_monitoring'
   | 'inspection'
   | 'manual'
-  | 'railmind';
+  | 'railmind'
+  /** Platform domains (ADR-004, Platform Contract v0.2). */
+  | 'mutabasir'
+  | 'vertex'
+  | 'execflow';
 
 export interface EvidenceRef {
   sourceSystem: SourceSystem;

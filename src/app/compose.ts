@@ -1,4 +1,5 @@
 import { AGENT_CATALOG } from '../agent-os/catalog.ts';
+import { runPlatformDemoWorkflow } from '../platform/demo-workflow.ts';
 import type { ModelGateway } from '../agent-os/contracts.ts';
 import { InMemoryMemoryStore, type MemoryStore } from '../agent-os/memory.ts';
 import { InMemoryRunStore, type RunStore } from '../agent-os/run-store.ts';
@@ -176,7 +177,7 @@ export async function composeApplication(config: AppConfig, overrides: ComposeOv
   const portfolio = new PortfolioService(createSyntheticPortfolioProvider(), { now: overrides.now, publicBuild: config.mode === 'demo' });
 
   return {
-    api: { reportStore, auditLog, memoryStore, seedReport, persistence, runtime, classification: config.classification, now: overrides.now, tokenDirectory: createTokenDirectory(config.usersJson), healthCheck: overrides.database ? async () => { await overrides.database?.query('SELECT 1'); } : undefined, controlTower, scope, mode: providers.mode, ledger, portfolio, reports, gis, contract, reviewStore, knowledge },
+    api: { reportStore, auditLog, memoryStore, seedReport, persistence, runtime, classification: config.classification, now: overrides.now, tokenDirectory: createTokenDirectory(config.usersJson), healthCheck: overrides.database ? async () => { await overrides.database?.query('SELECT 1'); } : undefined, controlTower, scope, mode: providers.mode, ledger, portfolio, reports, gis, contract, reviewStore, knowledge, ...(config.mode === 'production' ? {} : { platformDemo: runPlatformDemoWorkflow }) },
     runtime,
     providers,
     controlTower,
