@@ -1,0 +1,17 @@
+# Render Blueprint for the RailMind Agent OS demo host (synthetic data only).
+# Free plan: the service sleeps after 15 minutes without traffic and state is
+# in memory, so decisions reset on restart. Not for official use.
+services:
+  - type: web
+    name: railmind-agent-os
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: RAILMIND_DOMAIN_VERTEX_URL
+        sync: false
+      - key: RAILMIND_DOMAIN_MUTABASIR_URL
+        sync: false
+      - key: RAILMIND_DOMAIN_EXECFLOW_URL
+        sync: false
