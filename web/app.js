@@ -1,6 +1,7 @@
 import { DEMO_PACK } from './data/demo-pack.js';
 import { GIS_PACK } from './data/gis-pack.js';
 import { CONTRACT_TWIN_PACK } from './data/contract-twin-pack.js';
+import { PLATFORM_PACK } from './data/platform-pack.js';
 
 /*
  * RailMind Control Tower preview.
@@ -67,6 +68,7 @@ const routing = {
 };
 
 const en = {
+  navTrace:'Decision Trace', traceKicker:'CROSS-DOMAIN EVIDENCE', traceTitle:'Decision trace',
   pilot:'Safe pilot mode', navControl:'Control Tower', navNetwork:'Network GIS', navExceptions:'Exception Centre', navAssets:'Asset Intelligence', navContract:'Contract Performance', navReports:'Reports Workspace', navAgents:'Agent Workspace', navPortfolio:'Portfolio Intelligence', portfolioKicker:'SANITISED PORTFOLIO ANALYTICS', portfolioTitle:'Portfolio intelligence', portfolioText:'Explore aggregated budget, expenditure and award-status insight. No source-system connection or external write exists.', portfolioBoundaryTitle:'Aggregated read-only data', portfolioBoundaryCopy:'Generalised data · no organisation, vendor, or initiative identifiers', guardrailTitle:'Decision safeguards', guardrailNav:'Read, analyse, and draft only', userName:'Ahmed Zaian', userRole:'Decision owner', search:'Search or open command', compact:'Compact view', eyebrow:'CONTROL TOWER · INTELLIGENT OPERATIONS', greeting:'Good morning, Ahmed', tagline:'Evidence-led operations, not impressions', synthetic:'Safe illustrative data for testing', updated:'Last updated', executiveView:'EXECUTIVE VIEW', heroTitle:'Today’s picture is clear.', heroText:'Move from exception to a clear decision with a complete trail for source, reviewer, and approval.', refresh:'Refresh view', scopeLabel:'Current scope', scopeRed:'Pilot scope · Red Line', scopeTram:'Pilot scope · Dubai Tram', scopeDepot:'Pilot scope · Al Qusais Depot', periodLabel:'Analysis window', periodMonth:'This month', period30:'Last 30 days', periodLocked:'Locked report period', boundaryTitle:'P0 boundary', boundaryText:'Read, analyse, and draft only. No operational control or autonomous external write.', priorityDecisions:'Priority decisions', priorityText:'Rank exceptions by consequence and urgency, then open evidence before any decision is approved.', viewAll:'View all', signalSummary:'Signal summary', signalText:'The priority now: protect decision clarity before increasing automation scale.', signalSource:'Based on a traceable illustrative pack', openBrief:'Open decision brief', openBriefText:'Evidence, assumptions, and approval status', performancePulse:'Performance pulse', performanceText:'The illustrative trajectory is stable, with one evidence-linked watch point.', availability:'Availability', watchPoint:'Watch point', week1:'Week 1', week2:'Week 2', week3:'Week 3', today:'Today', evidenceChain:'Evidence chain', evidenceText:'Trace a conclusion from narrative to metric, source record, and timestamp.', sourceRecord:'Source record', governedMetric:'Governed metric', pmBacklog:'Maintenance backlog', recommendationDraft:'Recommendation draft', awaitingReview:'Awaiting human review', safeWorkspace:'SAFEGUARDED WORKSPACE', agentWorkspace:'Agent workspace', agentText:'Request analysis, then inspect assumptions and evidence before using any draft.', waiting:'Waiting for your request', suggestedQuestions:'Suggested questions', qAttention:'What decision is required today?', qEvidence:'Check evidence completeness', qBreaches:'Show KPI breaches', qReport:'Is the monthly report ready?', qBriefing:'Prepare the executive briefing', agentPlaceholder:'Example: Summarise PM backlog drivers in the Red Line scope', runAnalysis:'Run safeguarded analysis', agentFooter:'No high-impact decision is released before named human approval.', priorityQueue:'PRIORITY QUEUE', exceptionCentre:'Exception Centre', maximoLinked:'MAXIMO-LINKED', assetIntelligence:'Asset Intelligence', sharedTruth:'SHARED CONTRACT TRUTH', contractPerformance:'Contract Performance', approvedData:'GENERATED FROM APPROVED DATA', reportingCentre:'Reporting Centre', governedAgents:'GOVERNED MULTI-AGENT SYSTEM', askRailmind:'ASK RAILMIND', decisionQuery:'Decision query', queryInitial:'Choose a decision question. Demo answers are deterministic and grounded in synthetic data.', decisionPack:'Decision pack',
 };
 const ar = {
@@ -379,7 +381,7 @@ async function signIn(token) {
   await loadLive();
 }
 
-function signOut() { setToken(null); toast(tx('signedOut')); renderIdentity(); state.live = { ...state.live, available: false }; state.predictive = { loadedAt: null, assessments: null, runRef: null }; pack = DEMO_PACK; dataSource = 'static'; state.telemetry.index = pack.timeline.length - 1; renderAll(); renderTelemetry(); }
+function signOut() { traceState.live = {}; traceState.source = 'static'; setToken(null); toast(tx('signedOut')); renderIdentity(); state.live = { ...state.live, available: false }; state.predictive = { loadedAt: null, assessments: null, runRef: null }; pack = DEMO_PACK; dataSource = 'static'; state.telemetry.index = pack.timeline.length - 1; renderAll(); renderTelemetry(); }
 
 function renderIdentity() {
   const p = state.auth.principal;
@@ -872,6 +874,7 @@ function closeDrawer() {
   if ($('#drawer-backdrop').hidden) return;
   $('#drawer-backdrop').hidden = true;
   document.body.classList.remove('drawer-open');
+  { const h = $('#decision-drawer h2'); h.textContent = isAr() ? h.dataset.arText : en.decisionPack; }
   if (drawerReturnFocus && document.contains(drawerReturnFocus)) drawerReturnFocus.focus();
   drawerReturnFocus = null;
 }
@@ -899,9 +902,149 @@ function applyLanguage() {
   if (state.gis.selected) openGisInspector(state.gis.selected);
 }
 
-function renderAll() { renderPredictiveAlerts(); renderKpis(); renderDecisions(); renderExceptionTable(); renderAssets(); renderContract(); renderReports(); renderAgents(); renderPulse(); renderEvidenceChain(); renderGisText(); applyGisFilters(); }
+function renderAll() { renderPredictiveAlerts(); renderKpis(); renderDecisions(); renderExceptionTable(); renderAssets(); renderContract(); renderReports(); renderAgents(); renderPulse(); renderEvidenceChain(); renderGisText(); applyGisFilters(); renderTrace(); }
 
-function switchView(view) { $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view)); $$('.view').forEach((s) => s.classList.toggle('active', s.id === `view-${view}`)); $('#app-shell').classList.remove('menu-open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function switchView(view) { if (view === 'trace') loadTraceLive().then(renderTrace); $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view)); $$('.view').forEach((s) => s.classList.toggle('active', s.id === `view-${view}`)); $('#app-shell').classList.remove('menu-open'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+/* ---------- Decision trace (ADR-004 Phase C) ----------
+ * Renders the cross-domain workflow produced by src/platform. The browser only
+ * labels and lays out what the hub returned: every figure, status and reason
+ * comes from PLATFORM_PACK or /api/platform/workflow-demo. Synthetic values only.
+ */
+const traceCopy = {
+  ar: {
+    kicker: 'سير عمل بين المجالات · تجريبي', title: 'تتبع القرار', description: 'من مستند المقاول إلى قرار المدير: كل رقم يفتح مصدره. القيم كلها افتراضية وتعريف المؤشر للعرض فقط.',
+    scenarios: { approved: 'ملاحظة معتمدة', conditional: 'اعتماد مشروط', changeEvidence: 'تغيّرت الأدلة بعد الاعتماد' },
+    sourceStatic: 'حزمة ثابتة مولّدة من خدمة المنصة', sourceLive: 'مباشرة من واجهة المنصة',
+    gradeYes: 'صالح كأساس للقرار', gradeNo: 'لا يصلح كأساس للقرار', why: 'الأسباب',
+    decision: 'القرار', owner: 'المسؤول', due: 'الاستحقاق', decidedBy: 'متخذ القرار', ledger: 'سجل القرارات',
+    figures: 'الأرقام محل الخلاف', reported: 'رقم المقاول في مستنده', computed: 'رقم المنصة المحسوب من Maximo', openSource: 'افتح المصدر', records: 'سجل مصدر',
+    steps: 'مراحل سير العمل', chain: 'سلسلة الأدلة', accepted: 'مقبول', rejected: 'مرفوض', skipped: 'لم يُسجَّل', duplicate: 'مكرر',
+    drawerTitle: 'مصدر الرقم', docTitle: 'مستند المقاول', page: 'الصفحة', section: 'القسم', quote: 'النص كما ورد', version: 'نسخة المستند', hash: 'بصمة المحتوى', evidenceId: 'معرّف الدليل',
+    maximoTitle: 'سجلات Maximo خلف المؤشر', entity: 'السجل', observed: 'وقت الرصد', syntheticNote: 'بيانات تجريبية. لا يوجد اتصال بأي نظام مصدر.',
+    roleDirector: 'مدير', roleContract: 'مدير عقود', loadFailed: 'تعذّر تحميل التتبع من الواجهة، وتُعرض الحزمة الثابتة.',
+  },
+  en: {
+    kicker: 'Cross-domain workflow · synthetic', title: 'Decision trace', description: 'From the contractor document to the director decision: every figure opens its source. All values are invented and the KPI definition is demo only.',
+    scenarios: { approved: 'Approved finding', conditional: 'Conditional approval', changeEvidence: 'Evidence changed after approval' },
+    sourceStatic: 'Static pack generated by the platform service', sourceLive: 'Live from the platform API',
+    gradeYes: 'Decision-grade', gradeNo: 'Not decision-grade', why: 'Reasons',
+    decision: 'Decision', owner: 'Owner', due: 'Due', decidedBy: 'Decided by', ledger: 'Decision ledger',
+    figures: 'Figures in dispute', reported: 'Contractor figure in its document', computed: 'Platform figure computed from Maximo', openSource: 'Open source', records: 'source records',
+    steps: 'Workflow steps', chain: 'Evidence chain', accepted: 'Accepted', rejected: 'Rejected', skipped: 'Not recorded', duplicate: 'Duplicate',
+    drawerTitle: 'Figure source', docTitle: 'Contractor document', page: 'Page', section: 'Section', quote: 'Text as written', version: 'Document version', hash: 'Content hash', evidenceId: 'Evidence id',
+    maximoTitle: 'Maximo records behind the KPI', entity: 'Record', observed: 'Observed at', syntheticNote: 'Synthetic data. No source system is connected.',
+    roleDirector: 'Director', roleContract: 'Contract manager', loadFailed: 'Could not load the trace from the API; showing the static pack.',
+  },
+};
+const tc = (key) => traceCopy[state.language][key];
+const domainNames = { mutabasir: { ar: 'متبصّر', en: 'Mutabasir' }, railmind: { ar: 'RailMind', en: 'RailMind' }, vertex: { ar: 'VERTEX', en: 'VERTEX' }, execflow: { ar: 'ExecFlow', en: 'ExecFlow' } };
+const stepNames = {
+  'evidence.minted': { ar: 'استخراج الرقم من مستند المقاول', en: 'Figure extracted from the contractor document' },
+  'kpi.observed': { ar: 'حساب المؤشر من سجلات Maximo', en: 'KPI computed from Maximo records' },
+  'finding.recorded': { ar: 'تسجيل ملاحظة الامتثال', en: 'Compliance finding recorded' },
+  'finding.recorded (revised evidence)': { ar: 'إعادة تسجيل الملاحظة بأدلة معدّلة', en: 'Finding re-recorded with revised evidence' },
+  'approval.recorded': { ar: 'اعتماد الملاحظة من مراجع مسمّى', en: 'Finding approved by a named reviewer' },
+  'exception.raised': { ar: 'رفع استثناء وتسجيل توصية', en: 'Exception raised and recommendation recorded' },
+  'decision.recorded': { ar: 'تسجيل قرار المدير', en: 'Director decision recorded' },
+};
+const entityNames = { decision: { ar: 'قرار', en: 'Decision' }, exception: { ar: 'استثناء', en: 'Exception' }, finding: { ar: 'ملاحظة', en: 'Finding' }, kpi_observation: { ar: 'مؤشر محسوب', en: 'Computed KPI' }, evidence_object: { ar: 'دليل من مستند', en: 'Document evidence' } };
+/* Known hub reasons get a translation; anything else is shown as returned, left to right. */
+const reasonPatterns = [
+  [/no recorded approval/, { ar: 'الملاحظة بلا اعتماد مسجّل.', en: 'The finding has no recorded approval.' }],
+  [/approval decision is rejected/, { ar: 'الملاحظة مرفوضة من المراجع.', en: 'The reviewer rejected the finding.' }],
+  [/evidence changed after approval/, { ar: 'تغيّرت الأدلة بعد الاعتماد فسقط الاعتماد.', en: 'Evidence changed after approval; the approval no longer applies.' }],
+  [/not decision-grade \(BLOCKED\)/, { ar: 'المؤشر محجوب لنقص جاهزية البيانات.', en: 'The KPI is blocked by data readiness.' }],
+  [/cannot be resolved/, { ar: 'مرجع دليل لا يمكن الوصول إليه.', en: 'An evidence reference cannot be resolved.' }],
+];
+const reasonText = (r) => { const hit = reasonPatterns.find(([re]) => re.test(r)); return hit ? hit[1][state.language] : `<span dir="ltr">${escapeHtml(r)}</span>`; };
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const loc = (text) => (text ? escapeHtml(text[state.language] ?? text.en ?? '') : '');
+const flattenTrace = (node) => [node, ...node.children.flatMap(flattenTrace)];
+
+const traceState = { variant: 'approved', live: {}, source: 'static' };
+
+function currentTrace() { return traceState.live[traceState.variant] ?? PLATFORM_PACK.variants[traceState.variant]; }
+
+async function loadTraceLive() {
+  if (!state.auth.token) { traceState.source = 'static'; return; }
+  const query = traceState.variant === 'changeEvidence' ? '?changeEvidence=true' : `?vertexApproval=${traceState.variant}`;
+  try {
+    const result = await api(`/api/platform/workflow-demo${query}`);
+    if (result.status === 200 && result.json?.trace) { traceState.live[traceState.variant] = result.json; traceState.source = 'live'; }
+    else traceState.source = 'static';
+  } catch { traceState.source = 'static'; toast(tc('loadFailed')); }
+}
+
+function renderTrace() {
+  const root = $('#trace-content');
+  if (!root) return;
+  const w = currentTrace();
+  const t = w.trace;
+  const nodes = flattenTrace(t.root);
+  const decisionNode = t.root;
+  const doc = nodes.find((n) => n.kind === 'document_evidence');
+  const kpiNode = nodes.find((n) => n.ref.entityType === 'kpi_observation');
+  const fig = (node) => t.figures.find((f) => f.entity === `${node.ref.sourceSystem}:${node.ref.entityType}:${node.ref.entityId}`);
+  const reportedFig = doc ? fig(doc) : null;
+  const computedFig = kpiNode ? fig(kpiNode) : null;
+  const pill = (cls, text) => `<span class="status-pill status-pill--${cls}"><i>●</i>${text}</span>`;
+  const stepPill = (s) => ({ accepted: pill('good', tc('accepted')), rejected: pill('critical', tc('rejected')), skipped: pill('watch', tc('skipped')), duplicate: pill('watch', tc('duplicate')) }[s.result.status] ?? s.result.status);
+  const scenarios = Object.keys(PLATFORM_PACK.variants).map((v) => `<button type="button" class="trace-scenario${v === traceState.variant ? ' trace-scenario--active' : ''}" data-trace-variant="${v}" aria-pressed="${v === traceState.variant}">${tc('scenarios')[v]}</button>`).join('');
+  const reasons = t.reasons.length ? `<p class="trace-label">${tc('why')}</p><ul class="trace-reasons">${t.reasons.map((r) => `<li>${reasonText(r)}</li>`).join('')}</ul>` : '';
+  const figureCard = (kind, f, open) => f ? `<article class="trace-figure"><span class="trace-label">${tc(kind)}</span><b dir="ltr">${f.figure.value}${f.figure.unit === '%' ? '%' : ` ${escapeHtml(f.figure.unit)}`}</b><small>${f.sources.length} ${tc('records')}</small><button type="button" class="text-button" data-trace-open="${open}">${tc('openSource')} ↗</button></article>` : '';
+  const chainRow = (n, depth) => {
+    if (n.kind === 'source_record') return '';
+    const maximo = n.children.filter((c) => c.kind === 'source_record');
+    const open = n.kind === 'document_evidence' ? 'document' : maximo.length ? 'maximo' : null;
+    const name = entityNames[n.ref.entityType]?.[state.language] ?? n.ref.entityType;
+    const row = `<li class="trace-node" style="--depth:${depth}"><span class="trace-domain trace-domain--${n.producer ?? 'railmind'}">${domainNames[n.producer]?.[state.language] ?? n.producer}</span><span><b>${name}</b>${n.label ? `<small>${loc(n.label)}</small>` : ''}<code dir="ltr">${escapeHtml(n.ref.entityId)}</code></span>${n.resolved ? '' : pill('critical', '?')}${open ? `<button type="button" class="text-button" data-trace-open="${open}">${open === 'maximo' ? `${maximo.length} ${tc('records')}` : tc('openSource')} ↗</button>` : ''}</li>`;
+    return row + n.children.map((c) => chainRow(c, depth + 1)).join('');
+  };
+  root.innerHTML = `
+    <div class="trace-intro"><p>${tc('description')}</p><small class="persistence-badge">${traceState.source === 'live' ? tc('sourceLive') : tc('sourceStatic')}</small></div>
+    <div class="trace-scenarios" role="group">${scenarios}</div>
+    <section class="trace-verdict trace-verdict--${t.decisionGrade ? 'good' : 'critical'}">
+      <div>${pill(t.decisionGrade ? 'good' : 'critical', t.decisionGrade ? tc('gradeYes') : tc('gradeNo'))}<h3>${loc(decisionNode.label)}</h3>
+      <dl class="trace-facts"><div><dt>${tc('owner')}</dt><dd dir="ltr">${escapeHtml(w.decision.owner)}</dd></div><div><dt>${tc('due')}</dt><dd dir="ltr">${escapeHtml(w.decision.dueOn)}</dd></div><div><dt>${tc('decidedBy')}</dt><dd><span dir="ltr">${escapeHtml(w.decision.decidedBy)}</span> · ${w.decision.decidedByRole === 'director' ? tc('roleDirector') : escapeHtml(w.decision.decidedByRole)}</dd></div><div><dt>${tc('decision')}</dt><dd><code dir="ltr">${escapeHtml(w.ids.decisionId)}</code></dd></div>${t.ledgerId ? `<div><dt>${tc('ledger')}</dt><dd><code dir="ltr">${escapeHtml(t.ledgerId)}</code></dd></div>` : ''}</dl>
+      ${reasons}</div>
+    </section>
+    <section class="trace-figures" aria-label="${tc('figures')}"><p class="trace-label">${tc('figures')}</p><div class="trace-figure-grid">${figureCard('reported', reportedFig, 'document')}${figureCard('computed', computedFig, 'maximo')}</div></section>
+    <div class="trace-columns">
+      <section><p class="trace-label">${tc('steps')}</p><ol class="trace-steps">${w.steps.map((s) => `<li><span class="trace-domain trace-domain--${s.domain}">${domainNames[s.domain][state.language]}</span><span>${stepNames[s.step]?.[state.language] ?? escapeHtml(s.step)}<small dir="ltr">${escapeHtml(s.step)}</small></span>${stepPill(s)}</li>`).join('')}</ol></section>
+      <section><p class="trace-label">${tc('chain')}</p><ul class="trace-chain">${chainRow(t.root, 0)}</ul></section>
+    </div>
+    <small class="trace-note">${loc(w.notice)}</small>`;
+  $$('[data-trace-variant]').forEach((b) => b.addEventListener('click', async () => { traceState.variant = b.dataset.traceVariant; await loadTraceLive(); renderTrace(); }));
+  $$('[data-trace-open]').forEach((b) => b.addEventListener('click', () => openTraceSource(b.dataset.traceOpen)));
+}
+
+function openTraceSource(kind) {
+  const nodes = flattenTrace(currentTrace().trace.root);
+  if (kind === 'document') {
+    const n = nodes.find((x) => x.kind === 'document_evidence');
+    if (!n?.document) return;
+    const doc = n.document;
+    $('#drawer-id').textContent = n.ref.entityId;
+    $('#drawer-content').innerHTML = `<h3>${tc('docTitle')}</h3><small class="drawer-secondary" dir="ltr">${escapeHtml(doc.source_document_id)}</small>
+      <section class="drawer-block"><span>${tc('quote')}</span><blockquote class="trace-quote" dir="ltr">${escapeHtml(doc.extracted_text)}</blockquote></section>
+      <dl class="trace-facts"><div><dt>${tc('page')}</dt><dd dir="ltr">${doc.page ?? '—'}</dd></div><div><dt>${tc('section')}</dt><dd dir="ltr">${escapeHtml(doc.section ?? '—')}</dd></div><div><dt>${tc('version')}</dt><dd dir="ltr">${escapeHtml(doc.source_version)}</dd></div><div><dt>${tc('evidenceId')}</dt><dd><code dir="ltr">${escapeHtml(n.ref.entityId)}</code></dd></div><div><dt>${tc('hash')}</dt><dd><code dir="ltr" class="trace-hash">${escapeHtml(doc.source_hash)}</code></dd></div></dl>
+      <p class="trace-note">${tc('syntheticNote')}</p>`;
+  } else {
+    const kpi = nodes.find((x) => x.ref.entityType === 'kpi_observation');
+    if (!kpi) return;
+    const records = kpi.children.filter((c) => c.kind === 'source_record');
+    $('#drawer-id').textContent = kpi.ref.entityId;
+    $('#drawer-content').innerHTML = `<h3>${tc('maximoTitle')}</h3><small class="drawer-secondary">${loc(kpi.label)} · <b dir="ltr">${kpi.figure ? `${kpi.figure.value}${kpi.figure.unit}` : ''}</b></small>
+      <table class="trace-table"><thead><tr><th>${tc('entity')}</th><th>${tc('observed')}</th></tr></thead><tbody>${records.map((r) => `<tr><td dir="ltr">${escapeHtml(r.ref.sourceSystem)} · ${escapeHtml(r.ref.entityType)} · <b>${escapeHtml(r.ref.entityId)}</b></td><td dir="ltr">${fmtDate(r.ref.observedAt)}</td></tr>`).join('')}</tbody></table>
+      <p class="trace-note">${tc('syntheticNote')}</p>`;
+  }
+  $('#decision-drawer h2').textContent = tc('drawerTitle');
+  drawerReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  $('#drawer-backdrop').hidden = false;
+  document.body.classList.add('drawer-open');
+  $('#drawer-close').focus();
+}
 
 /* ---------- Wiring ---------- */
 

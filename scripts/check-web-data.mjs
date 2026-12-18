@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { buildDemoPack, renderDemoPackModule } from '../src/web/demo-pack.ts';
 import { buildGisPack, renderGisPackModule } from '../src/web/gis-pack.ts';
 import { buildContractTwinPack, renderContractTwinPackModule } from '../src/web/contract-twin-pack.ts';
+import { buildPlatformPack, renderPlatformPackModule } from '../src/web/platform-pack.ts';
 
 const target = new URL('../web/data/demo-pack.js', import.meta.url);
 const committed = readFileSync(target, 'utf8');
@@ -46,4 +47,15 @@ assert.equal(twin.period.reportId, pack.report.reportId);
 for (const obligation of twin.obligations) {
   if (obligation.kind === 'kpi' && obligation.status !== 'not_effective') for (const k of obligation.kpis) assert.ok(k.status === 'unavailable' || pack.kpis.some((kpi) => kpi.id === k.kpiId && kpi.value === k.value), `Twin obligation ${obligation.obligationId} must cite the pack value of ${k.kpiId}.`);
 }
-console.log('PASS: web data packs match the Control Tower, GIS and contract twin services.');
+const platformTarget = new URL('../web/data/platform-pack.js', import.meta.url);
+const platform = await buildPlatformPack();
+assert.equal(readFileSync(platformTarget, 'utf8'), renderPlatformPackModule(platform), 'web/data/platform-pack.js has drifted from the platform workflow. Run `npm run build:web-data` and commit the result.');
+const { approved, conditional, changeEvidence } = platform.variants;
+assert.equal(approved.synthetic, true);
+assert.equal(approved.trace.decisionGrade, true, 'the approved variant must be decision-grade');
+assert.equal(conditional.trace.decisionGrade, false, 'a conditional approval is not approval');
+assert.equal(changeEvidence.trace.decisionGrade, false, 'changed evidence drops the approval');
+const availability = pack.kpis.find((k) => k.id === 'availability');
+assert.ok(approved.trace.figures.some((f) => f.figure.value === availability.value && f.opensSource), 'the trace must cite the pack availability value and open its source');
+for (const f of approved.trace.figures) assert.ok(f.opensSource, `figure ${f.entity} must open a source`);
+console.log('PASS: web data packs match the Control Tower, GIS, contract twin and platform workflow services.');

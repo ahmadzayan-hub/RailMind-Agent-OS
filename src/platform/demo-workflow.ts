@@ -3,7 +3,7 @@ import type { AuditLog } from '../audit/log.ts';
 import { DEMO_REPORT, DEMO_SCOPE } from '../demo.ts';
 import type { DecisionLedger } from '../ledger/contracts.ts';
 import { deterministicUlid, platformId } from './contract.ts';
-import type { EvidenceObject, VertexApprovalStatus } from './contract.ts';
+import type { DecisionRecordedPayload, EvidenceObject, VertexApprovalStatus } from './contract.ts';
 import { decisionRecordedEvent, evidenceMintedEvent, findingRecordedEvent, kpiObservedEvent, vertexApprovalEvent } from './adapters.ts';
 import { PlatformHub } from './hub.ts';
 import type { DecisionTrace, IntakeResult } from './hub.ts';
@@ -29,6 +29,7 @@ export interface PlatformWorkflowResult {
   notice: { ar: string; en: string };
   steps: readonly PlatformWorkflowStep[];
   ids: { evidenceId: string; kpiId: string; findingId: string; exceptionId: string; decisionId: string };
+  decision: DecisionRecordedPayload;
   trace: DecisionTrace;
 }
 
@@ -149,6 +150,7 @@ export async function runPlatformDemoWorkflow(options: PlatformWorkflowOptions =
     },
     steps,
     ids: { evidenceId: DEMO_CONTRACTOR_EVIDENCE.evidence_id, kpiId: kpi.payload.kpiId, findingId: decidedFindingId, exceptionId, decisionId: decision.payload.decisionId },
+    decision: decision.payload,
     trace: hub.traceDecision(decision.payload.decisionId),
   };
 }
