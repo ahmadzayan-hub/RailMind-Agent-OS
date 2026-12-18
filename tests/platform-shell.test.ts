@@ -45,8 +45,12 @@ test('every domain node of the demo trace gets a deep link; source records and R
   assert.match(decision?.note ?? '', /browser/);
 
   const evidence = values.find((l) => l.domain === 'mutabasir');
-  assert.equal(evidence?.precision, 'view');
-  assert.match(evidence?.note ?? '', /project id/);
+  assert.equal(evidence?.precision, 'entity');
+  assert.match(evidence?.href ?? '', /^https:\/\/mutabasir\.example\.test\/evidence\/ev_[0-9A-Z]{26}\?rm_entity=ev_/);
+  assert.match(evidence?.note ?? '', /browser/);
+  const other = deepLinkFor({ sourceSystem: 'mutabasir', entityType: 'document', entityId: 'doc_1', observedAt: '2026-09-01T00:00:00Z' }, undefined, BASES);
+  assert.equal(other?.precision, 'view');
+  assert.match(other?.href ?? '', /\/projects\?/);
 });
 
 test('without configured bases every link is reported, never invented', async () => {

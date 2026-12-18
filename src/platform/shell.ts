@@ -9,11 +9,11 @@ import { refKey } from './contract.ts';
  *
  * Routes below are the routes each repository serves today, read from source:
  * - VERTEX (React Router, BrowserRouter): /dashboard, /submissions/:id, /submissions/:id?focus=<finding id>, /kpi, /obligations
- * - Mutabasir (Next.js app router): /projects, /projects/[id]
+ * - Mutabasir (Next.js app router): /projects, /projects/[id], /evidence/[evidence_id] (resolves to the project)
  * - ExecFlow (hash views): #/portfolio, #/commitments, and #/commitments?focus=<record id> for one record
  *
- * Every link carries focus parameters (`rm_entity`, `rm_ref`, `rm_lang`). VERTEX
- * and ExecFlow read them and `focus` to highlight the record; Mutabasir ignores them today.
+ * Every link carries focus parameters (`rm_entity`, `rm_ref`, `rm_lang`). All three
+ * domains read them; VERTEX and ExecFlow also read their own `focus`.
  */
 
 export type ShellDomain = 'vertex' | 'mutabasir' | 'execflow';
@@ -57,6 +57,8 @@ const NAMES: Record<ShellDomain, { name: LocalizedText; role: LocalizedText; hom
 };
 
 const SAFE_ID = /^[A-Za-z0-9._:-]{1,128}$/;
+/** EvidenceObject contract pattern (Mutabasir docs/contracts/evidence-object.schema.json). */
+const EVIDENCE_ID = /^ev_[0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{26}$/;
 
 /**
  * Validates a configured base URL. Allows https, or http on a loopback host for
@@ -142,8 +144,11 @@ export function deepLinkFor(ref: EvidenceRef, native: NativeKey | undefined, bas
       return build('vertex', bases, '/dashboard', 'view', focus);
     }
     case 'mutabasir':
-      // The evidence object carries the source document id, not the Mutabasir project id.
-      return build('mutabasir', bases, '/projects', 'view', focus, 'The evidence object does not carry its Mutabasir project id, so the link opens the project list.');
+      // Mutabasir resolves the evidence id to its project (/evidence/[evidence_id]); EvidenceObject carries no project id.
+      if (ref.entityType === 'evidence_object' && EVIDENCE_ID.test(ref.entityId)) {
+        return build('mutabasir', bases, `/evidence/${encodeURIComponent(ref.entityId)}`, 'entity', focus, 'Opens the project and highlights the fact, in the browser that holds the evidence; Mutabasir keeps evidence in browser storage for now.');
+      }
+      return build('mutabasir', bases, '/projects', 'view', focus, 'Not a Mutabasir evidence id, so the link opens the project list.');
     case 'execflow':
       if (ref.entityType === 'decision' && native?.entityType === 'commitment' && SAFE_ID.test(native.id)) {
         return build('execflow', bases, '/#/commitments', 'entity', { ...focus, record: native.id }, 'Opens the record only on the browser that holds the ExecFlow register.');
